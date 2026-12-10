@@ -11,7 +11,7 @@ const mockLocation = {
   country_code: 'UA',
   feature_code: 'PPLA',
   timezone: 'Europe/Kyiv',
-  admin1: 'Odesa',
+  admin1: 'Odesa Oblast',
 } satisfies LocationResponseDto['results'][number];
 
 const mockResponse = {
@@ -42,7 +42,18 @@ describe('searchLocations', () => {
 
     const result = await searchLocations(' Odesa ');
 
-    expect(result).toEqual(mockResponse.results);
+    expect(result).toEqual([
+      {
+        id: 123456,
+        name: 'Odesa',
+        latitude: 46.48,
+        longitude: 30.73,
+        country: 'Ukraine',
+        region: 'Odesa Oblast',
+        featureCode: 'PPLA',
+        featureName: 'Administrative centre',
+      },
+    ]);
     expect(fetchMock).toHaveBeenCalledOnce();
 
     const [requestUrl] = fetchMock.mock.calls[0] ?? [];
@@ -84,7 +95,9 @@ describe('searchLocations', () => {
 
     await expect(searchLocations('Odesa')).rejects.toThrow();
   });
+});
 
+describe('searchLocations', () => {
   it('throws an error for an invalid response structure', async () => {
     vi.stubGlobal('fetch', fetchMock);
     fetchMock.mockResolvedValue(
@@ -98,5 +111,24 @@ describe('searchLocations', () => {
     );
 
     await expect(searchLocations('Odesa')).rejects.toThrow('Invalid geocoding response');
+  });
+
+  it('returns an empty array when no locations are found', async () => {
+    vi.stubGlobal('fetch', fetchMock);
+
+    fetchMock.mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          results: [],
+          generationtime_ms: 0.1,
+        }),
+        { status: 200 },
+      ),
+    );
+
+    const result = await searchLocations('Unknown place');
+
+    expect(result).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 });

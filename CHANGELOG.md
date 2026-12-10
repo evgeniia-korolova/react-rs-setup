@@ -8,3 +8,12 @@
 - **Concepts explained:** No-match responses are distinct from HTTP failures; latitude and longitude have valid geographic ranges.
 - **TODO:** None.
 - **Skills used:** /review
+
+## 2026-12-10 — Geocoding location model and empty results
+
+- **Did:** After reviewing Codex's suggestions, I added `latitude` and `longitude` to `GeocodingLocation` and the mapper, updated mapper tests for both fields, and added API coverage for a successful response with empty `results`. I implemented the accepted changes myself. The targeted geocoding API and mapper tests passed.
+- **Options considered:** Keep coordinates out of the application model or preserve them for weather requests; treat an empty query and a successful no-match response alike or verify that the former skips the request while the latter returns an empty array after a request.
+- **Decision & justification:** I accepted the suggestions because subsequent weather requests need the location coordinates, and the two empty-result cases represent different request behavior.
+- **Concepts explained:** A blank query avoids a network request; a successful response with no matching locations is still an API response and maps to an empty array.
+- **TODO:** None.
+- **Skills used:** /review

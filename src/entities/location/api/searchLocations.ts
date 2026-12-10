@@ -1,9 +1,10 @@
-import type { LocationDto } from '../model/types/location-dto';
+import { mapGeocodingLocation } from '../model/map-geocoding-location';
+import type { GeocodingLocation } from '../model/types/geocoding-location.interface';
 import { isLocationResponseDto } from '../model/validators/location-response-dto.validator';
 
 const GEOCODING_API_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
-export async function searchLocations(query: string): Promise<LocationDto[]> {
+export async function searchLocations(query: string): Promise<GeocodingLocation[]> {
   const trimmedQuery = query.trim();
 
   if (!trimmedQuery) {
@@ -29,5 +30,5 @@ export async function searchLocations(query: string): Promise<LocationDto[]> {
     throw new Error('Invalid geocoding response');
   }
 
-  return data.results;
+  return data.results.map(mapGeocodingLocation);
 }
