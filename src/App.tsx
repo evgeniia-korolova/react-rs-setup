@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+import { searchLocations } from './entities/location/api/searchLocations';
+
 /**
  * Placeholder starting point.
  *
@@ -7,6 +10,15 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
+  useEffect(() => {
+    searchLocations('Odesa')
+      .then((data) => {
+        console.log('Geocoding response:', data);
+      })
+      .catch((error: unknown) => {
+        console.error('Geocoding error:', error);
+      });
+  }, []);
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
