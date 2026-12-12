@@ -4,7 +4,10 @@ import { isLocationResponseDto } from '../model/validators/location-response-dto
 
 const GEOCODING_API_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
-export async function searchLocations(query: string): Promise<GeocodingLocation[]> {
+export async function searchLocations(
+  query: string,
+  signal?: AbortSignal,
+): Promise<GeocodingLocation[]> {
   const trimmedQuery = query.trim();
 
   if (!trimmedQuery) {
@@ -18,7 +21,9 @@ export async function searchLocations(query: string): Promise<GeocodingLocation[
     format: 'json',
   });
 
-  const response = await fetch(`${GEOCODING_API_URL}?${params}`);
+  const response = await fetch(`${GEOCODING_API_URL}?${params}`, {
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error(`Geocoding request failed: ${response.status}`);

@@ -1,0 +1,9 @@
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weather-card--error {
+  color: #b45309;
+}

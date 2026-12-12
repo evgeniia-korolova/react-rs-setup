@@ -17,3 +17,12 @@
 - **Concepts explained:** A blank query avoids a network request; a successful response with no matching locations is still an API response and maps to an empty array.
 - **TODO:** None.
 - **Skills used:** /review
+
+## 2026-12-12 — Weather search and current conditions
+
+- **Did:** Connected `App` to `WeatherPage`; added location search with `AbortSignal` support, location and weather models, API response validation and transformation, current-weather fetching, formatting, and UI for search, results, weather cards, loading, and errors. `useWeatherSearch` owns search state, request orchestration, cancellation, cleanup, and error handling; `WeatherPage` coordinates and renders its state and handlers. Weather loading is extracted to `loadLocationsWeather`. Added tests for API functions, models, components, the search hook, and page states; external API responses are mocked, with error and cancellation scenarios covered alongside loading and success states.
+- **Options considered:** No explicit alternatives were documented for this implementation.
+- **Decision & justification:** Confirmed architecture: `useWeatherSearch` owns search behavior, while `WeatherPage` coordinates the UI. Saved locations are deferred; the choice between `useState` and `useReducer` remains unresolved. Error Boundary work is intentionally deferred to the next development stage.
+- **Concepts explained:** Not specified.
+- **Validation:** `pnpm test`, `pnpm lint`, `pnpm format`, and `pnpm build` completed successfully. The production build used Vite 8.3.0, transformed 45 modules, and completed in 1.11 seconds.
+- **TODO:** Implement saved locations after deciding between `useState` and `useReducer`; revisit Error Boundary in the next development stage.

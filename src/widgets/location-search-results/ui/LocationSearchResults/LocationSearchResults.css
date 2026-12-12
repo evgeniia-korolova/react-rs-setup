@@ -1,0 +1,11 @@
+.location-search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  width: 100%;
+  list-style: none;
+}
+
+.location-search-results__item {
+  min-width: 0;
+}
