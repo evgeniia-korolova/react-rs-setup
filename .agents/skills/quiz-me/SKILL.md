@@ -1,7 +1,9 @@
 ---
 name: quiz-me
 description: Self-check quiz on a topic or on the student's own code.
-argument-hint: [topic]
+
+argument-hint: "[topic]"
+
 disable-model-invocation: true
 ---
 

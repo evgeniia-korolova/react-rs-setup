@@ -1,7 +1,9 @@
 ---
 name: composition-review
 description: Review component structure, props and state placement — findings only.
-argument-hint: [path]
+
+argument-hint: "[path]"
+
 disable-model-invocation: true
 ---
 
