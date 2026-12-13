@@ -54,7 +54,7 @@ describe('useWeatherSearch', () => {
   });
 
   it('does not search when query contains only whitespace', async () => {
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     await act(async () => {
       await result.current.handleSearch('   ');
@@ -73,7 +73,7 @@ describe('useWeatherSearch', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockResolvedValue(weatherResult);
 
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     await act(async () => {
       await result.current.handleSearch('Odesa');
@@ -102,7 +102,7 @@ describe('useWeatherSearch with empty results', () => {
   it('handles an empty search result', async () => {
     searchLocationsMock.mockResolvedValue([]);
 
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     await act(async () => {
       await result.current.handleSearch('Atlantis');
@@ -126,7 +126,7 @@ describe('useWeatherSearch errors', () => {
   it('handles a location search error', async () => {
     searchLocationsMock.mockRejectedValue(new Error('Location search failed'));
 
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     await act(async () => {
       await result.current.handleSearch('Odesa');
@@ -144,7 +144,7 @@ describe('useWeatherSearch errors', () => {
   it('uses a fallback message for a non-Error search failure', async () => {
     searchLocationsMock.mockRejectedValue('Network failure');
 
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     await act(async () => {
       await result.current.handleSearch('Odesa');
@@ -164,7 +164,7 @@ describe('useWeatherSearch errors', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockRejectedValue(new Error('Weather request failed'));
 
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     await act(async () => {
       await result.current.handleSearch('Odesa');
@@ -212,7 +212,7 @@ describe('useWeatherSearch cancellation', () => {
 
     fetchLocationWeatherMock.mockResolvedValue(weatherResult);
 
-    const { result } = renderHook(() => useWeatherSearch());
+    const { result } = renderHook(() => useWeatherSearch('metric'));
 
     act(() => {
       void result.current.handleSearch('Odesa');
@@ -241,7 +241,7 @@ describe('useWeatherSearch unmount', () => {
       }),
     );
 
-    const { result, unmount } = renderHook(() => useWeatherSearch());
+    const { result, unmount } = renderHook(() => useWeatherSearch('metric'));
 
     act(() => {
       void result.current.handleSearch('Odesa');

@@ -35,3 +35,11 @@
 - **Concepts explained:** A boundary reset retries rendering its children; the failing condition must first be resolved for that retry to recover. Keeping test controls outside the boundary lets the test change that condition while the fallback is visible.
 - **Validation:** `pnpm test` — 25 files and 145 tests passed; `pnpm coverage` — 100% statements, branches, functions, and lines; `pnpm lint`, `pnpm format`, and `pnpm build` passed.
 - **TODO:** Split the shared boundary into independent boundaries when the search and saved-cities areas become separate interface sections. Continue with the saved-locations state decision recorded as pending above.
+
+## 2026-12-13 — Units context and unfinished details flow
+
+- **Did:** Kept the region label suffix, the unfinished `selectedLocation` / “See details” flow and its temporary debug log, and the current `WeatherCard` dependency on `pages/WeatherPage`. No tests were added.
+- **Options considered:** No alternatives were recorded for this entry.
+- **Decision & justification:** The API region value omits “область”, so appending “region” is intentional in the UI. I chose `useContext` for units to avoid prop drilling.
+- **Concepts explained:** Not recorded.
+- **TODO:** Finish the selected-location details flow. Discuss and decide where `UnitsContext` should live, then address that dependency in a separate commit. First update from the original template and review its testing instructions; decide whether additional tests are needed in a separate commit.

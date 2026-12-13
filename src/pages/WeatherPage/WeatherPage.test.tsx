@@ -190,7 +190,7 @@ describe('weather loading', () => {
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
 
-    expect(await screen.findAllByText('Temperature: 18 °C')).toHaveLength(2);
+    expect(await screen.findAllByText('18 °C')).toHaveLength(2);
 
     expect(screen.getByRole('heading', { name: 'Kyiv' })).toBeInTheDocument();
   });
@@ -208,7 +208,7 @@ describe('weather loading', () => {
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
 
-    expect(await screen.findByText('Temperature: 18 °C')).toBeInTheDocument();
+    expect(await screen.findByText('18 °C')).toBeInTheDocument();
     expect(screen.queryByText('Loading weather...')).not.toBeInTheDocument();
   });
 });

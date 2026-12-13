@@ -1,65 +1,57 @@
-import { Loader } from '../../../../shared/ui/Loader/Loader';
+import { useUnits } from '../../../../pages/WeatherPage/model/units-context/useUnits';
 import type { LocationWeather } from '../../../location/model/location-weather';
-import { formatWeatherValue } from '../../lib/format-weather-value';
+import {
+  convertPrecipitation,
+  convertTemperature,
+  convertWindSpeed,
+} from '../../lib/convert-units';
+
 import { getWeatherDescription } from '../../lib/get-weather-description';
 import type { Units } from '../../model/units';
 import './WeatherCard.css';
+import { WeatherCardContent } from './WeatherCardContent';
+import { WeatherCardError } from './WeatherCardError';
+import { WeatherCardLoader } from './WeatherCardLoader';
 
 interface WeatherCardProps {
   result: LocationWeather;
 }
 
-function getWeatherUnitLabels(units: Units) {
-  return units === 'metric'
-    ? {
-        temperature: '°C',
-        precipitation: 'mm',
-        windSpeed: 'km/h',
-      }
-    : {
-        temperature: '°F',
-        precipitation: 'in',
-        windSpeed: 'mph',
-      };
+function getWeatherCardData(weather: NonNullable<LocationWeather['weather']>, displayUnits: Units) {
+  const { temperature, precipitation, windSpeed, units, code } = weather;
+
+  return {
+    temperature: convertTemperature(temperature, units, displayUnits),
+    precipitation: convertPrecipitation(precipitation, units, displayUnits),
+    windSpeed: convertWindSpeed(windSpeed, units, displayUnits),
+    description: getWeatherDescription(code),
+  };
 }
 
 export function WeatherCard({ result }: WeatherCardProps) {
+  const { units: displayUnits } = useUnits();
+
   if (result.status === 'loading') {
-    return (
-      <output className="weather-card">
-        <Loader size="small" />
-        <span className="visually-hidden">Loading weather...</span>
-      </output>
-    );
+    return <WeatherCardLoader />;
   }
 
   if (result.status === 'error') {
-    return (
-      <div className="weather-card" role="alert">
-        <p>😕 Weather data is unavailable</p>
-        <p>Please try later</p>
-      </div>
-    );
+    return <WeatherCardError />;
   }
 
   if (!result.weather) return null;
 
-  const { temperature, precipitation, windSpeed, units, code } = result.weather;
-  const labels = getWeatherUnitLabels(units);
-  const description = getWeatherDescription(code);
+  const data = getWeatherCardData(result.weather, displayUnits);
 
   return (
     <div className="weather-card">
-      <p>
-        Temperature: {formatWeatherValue(temperature)} {labels.temperature}
-      </p>
-      <p>
-        Precipitation: {formatWeatherValue(precipitation)} {labels.precipitation}
-      </p>
-      <p>
-        Wind: {formatWeatherValue(windSpeed)} {labels.windSpeed}
-      </p>
-      <p>{description}</p>
+      <WeatherCardContent
+        temperature={data.temperature}
+        precipitation={data.precipitation}
+        windSpeed={data.windSpeed}
+        units={displayUnits}
+        description={data.description}
+      />
     </div>
   );
 }

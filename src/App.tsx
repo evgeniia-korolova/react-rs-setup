@@ -14,7 +14,9 @@ import { ErrorBoundary } from './shared/ui/errorBoundary/ErrorBoundary';
 export function App() {
   return (
     <ErrorBoundary>
-      <WeatherPage />
+      <div className="app">
+        <WeatherPage />
+      </div>
     </ErrorBoundary>
   );
 }

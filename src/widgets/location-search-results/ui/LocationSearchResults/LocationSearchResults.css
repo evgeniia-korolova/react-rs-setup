@@ -8,4 +8,6 @@
 
 .location-search-results__item {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }

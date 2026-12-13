@@ -14,8 +14,6 @@ import type { GeocodingLocation } from '../../../../entities/location/model/type
 import { searchLocations } from '../../../../entities/location/api/searchLocations';
 import { normalizeSearchQuery } from '../normalize-search/normalize-search-query';
 
-const SEARCH_UNITS: Units = 'metric';
-
 function getSearchErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Failed to search locations';
 }
@@ -23,6 +21,7 @@ function getSearchErrorMessage(error: unknown): string {
 async function loadFoundLocations(
   foundLocations: GeocodingLocation[] | null,
   controller: AbortController,
+  units: Units,
   setHasSearched: Dispatch<SetStateAction<boolean>>,
   setLocations: Dispatch<SetStateAction<LocationWeather[]>>,
 ) {
@@ -32,11 +31,12 @@ async function loadFoundLocations(
 
   if (foundLocations.length === 0) return;
 
-  await loadLocationsWeather(foundLocations, controller, SEARCH_UNITS, setLocations);
+  await loadLocationsWeather(foundLocations, controller, units, setLocations);
 }
 
 async function executeWeatherSearch(
   query: string,
+  units: Units,
   abortControllerRef: RefObject<AbortController | null>,
   setLocations: Dispatch<SetStateAction<LocationWeather[]>>,
   setIsLoading: Dispatch<SetStateAction<boolean>>,
@@ -72,14 +72,14 @@ async function executeWeatherSearch(
     }
   }
 
-  await loadFoundLocations(foundLocations, controller, setHasSearched, setLocations);
+  await loadFoundLocations(foundLocations, controller, units, setHasSearched, setLocations);
 }
 
 function abortCurrentSearch(abortControllerRef: RefObject<AbortController | null>) {
   abortControllerRef.current?.abort();
 }
 
-export function useWeatherSearch() {
+export function useWeatherSearch(units: Units) {
   const [locations, setLocations] = useState<LocationWeather[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -95,13 +95,14 @@ export function useWeatherSearch() {
     (query: string) =>
       executeWeatherSearch(
         query,
+        units,
         abortControllerRef,
         setLocations,
         setIsLoading,
         setError,
         setHasSearched,
       ),
-    [],
+    [units],
   );
 
   return {

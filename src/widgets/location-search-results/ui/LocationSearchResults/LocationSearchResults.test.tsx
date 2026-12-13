@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LocationSearchResults } from './LocationSearchResults';
 import type { LocationWeather } from '../../../../entities/location/model/location-weather';
+import type { GeocodingLocation } from '../../../../entities/location/model/types/geocoding-location.interface';
+import { UnitsContext } from '../../../../pages/WeatherPage/model/units-context/UnitsContext';
 
 const createResult = (id: number, name: string): LocationWeather => ({
   location: {
@@ -25,10 +27,21 @@ const createResult = (id: number, name: string): LocationWeather => ({
   status: 'success',
 });
 
+function renderLocationSearchResults(
+  results: LocationWeather[],
+  onSelect: (location: GeocodingLocation) => void = () => {},
+) {
+  return render(
+    <UnitsContext.Provider value={{ units: 'metric', setUnits: () => {} }}>
+      <LocationSearchResults results={results} onSelect={onSelect} />
+    </UnitsContext.Provider>,
+  );
+}
+
 describe('LocationSearchResults', () => {
   describe('empty results', () => {
     it('renders nothing when results are empty', () => {
-      const { container } = render(<LocationSearchResults results={[]} />);
+      const { container } = render(<LocationSearchResults results={[]} onSelect={() => {}} />);
 
       expect(container.firstChild).toBeNull();
     });
@@ -36,9 +49,7 @@ describe('LocationSearchResults', () => {
 
   describe('non-empty results', () => {
     it('renders a list of location weather cards', () => {
-      render(
-        <LocationSearchResults results={[createResult(1, 'Odesa'), createResult(2, 'Kyiv')]} />,
-      );
+      renderLocationSearchResults([createResult(1, 'Odesa'), createResult(2, 'Kyiv')]);
 
       expect(screen.getByRole('list')).toBeInTheDocument();
       expect(screen.getAllByRole('listitem')).toHaveLength(2);

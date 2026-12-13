@@ -4,6 +4,8 @@ import { WeatherCard } from './WeatherCard';
 import type { Weather } from '../../model/weather';
 import type { LocationWeather } from '../../../location/model/location-weather';
 import type { GeocodingLocation } from '../../../location/model/types/geocoding-location.interface';
+import type { Units } from '../../model/units';
+import { UnitsContext } from '../../../../pages/WeatherPage/model/units-context/UnitsContext';
 
 const location: GeocodingLocation = {
   id: 123,
@@ -32,9 +34,17 @@ function createResult(
   return { location, weather: weatherData, status };
 }
 
+function renderWeatherCard(result: LocationWeather, units: Units = 'metric') {
+  return render(
+    <UnitsContext.Provider value={{ units, setUnits: () => {} }}>
+      <WeatherCard result={result} />
+    </UnitsContext.Provider>,
+  );
+}
+
 describe('WeatherCard loading state', () => {
   it('renders loading indicator and accessible status', () => {
-    render(<WeatherCard result={createResult('loading')} />);
+    renderWeatherCard(createResult('loading'));
 
     expect(screen.getByRole('status')).toBeInTheDocument();
     expect(screen.getByText('Loading weather...')).toBeInTheDocument();
@@ -43,7 +53,7 @@ describe('WeatherCard loading state', () => {
 
 describe('WeatherCard error state', () => {
   it('renders error message', () => {
-    render(<WeatherCard result={createResult('error')} />);
+    renderWeatherCard(createResult('error'));
 
     expect(screen.getByRole('alert')).toBeInTheDocument();
     expect(screen.getByText('😕 Weather data is unavailable')).toBeInTheDocument();
@@ -53,11 +63,11 @@ describe('WeatherCard error state', () => {
 
 describe('WeatherCard metric units', () => {
   it('renders weather values and description', () => {
-    render(<WeatherCard result={createResult('success', weather)} />);
+    renderWeatherCard(createResult('success', weather));
 
-    expect(screen.getByText('Temperature: 12.5 °C')).toBeInTheDocument();
-    expect(screen.getByText('Precipitation: 0.2 mm')).toBeInTheDocument();
-    expect(screen.getByText('Wind: 15.3 km/h')).toBeInTheDocument();
+    expect(screen.getByText('12.5 °C')).toBeInTheDocument();
+    expect(screen.getByText('0.2 mm')).toBeInTheDocument();
+    expect(screen.getByText('15.3 km/h')).toBeInTheDocument();
     expect(screen.getByText('Overcast')).toBeInTheDocument();
   });
 });
@@ -72,17 +82,17 @@ describe('WeatherCard imperial units', () => {
       units: 'imperial',
     };
 
-    render(<WeatherCard result={createResult('success', imperialWeather)} />);
+    renderWeatherCard(createResult('success', imperialWeather), 'imperial');
 
-    expect(screen.getByText('Temperature: 54.5 °F')).toBeInTheDocument();
-    expect(screen.getByText('Precipitation: 0.1 in')).toBeInTheDocument();
-    expect(screen.getByText('Wind: 9.5 mph')).toBeInTheDocument();
+    expect(screen.getByText('54.5 °F')).toBeInTheDocument();
+    expect(screen.getByText('0.1 in')).toBeInTheDocument();
+    expect(screen.getByText('9.5 mph')).toBeInTheDocument();
   });
 });
 
 describe('WeatherCard without weather data', () => {
   it('renders nothing when status is success but weather is null', () => {
-    const { container } = render(<WeatherCard result={createResult('success')} />);
+    const { container } = renderWeatherCard(createResult('success'));
 
     expect(container.firstChild).toBeNull();
   });

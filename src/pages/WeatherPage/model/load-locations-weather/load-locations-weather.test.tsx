@@ -126,7 +126,7 @@ describe('loadLocationsWeather - partial failure', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Weather data is unavailable');
 
-    expect(await screen.findByText('Temperature: 18 °C')).toBeInTheDocument();
+    expect(await screen.findByText('18 °C')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Odesa' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Kyiv' })).toBeInTheDocument();
   });
