@@ -26,3 +26,12 @@
 - **Concepts explained:** Not specified.
 - **Validation:** `pnpm test`, `pnpm lint`, `pnpm format`, and `pnpm build` completed successfully. The production build used Vite 8.3.0, transformed 45 modules, and completed in 1.11 seconds.
 - **TODO:** Implement saved locations after deciding between `useState` and `useReducer`; revisit Error Boundary in the next development stage.
+
+## 2026-12-13 — Error Boundary review and recovery tests
+
+- **Did:** Kept the shared `ErrorBoundary` around `WeatherPage` in `App.tsx`, the existing `ErrorMessage` fallback, the `Try again` button and `console.error` logging of the error and `ErrorInfo`. Reworked the boundary tests to use a test-only stateful wrapper that can trigger an error, resolve it before retry, and trigger it again after recovery. Removed the obsolete Odesa startup request, which was a debugging stub.
+- **Options considered:** Keep one boundary at the app/page level or split it around independent interface sections; retain the current fallback and retry flow or change it; add an error trigger to production UI or keep triggers in test components. Considered recovery behavior, which parts of the UI should remain usable after a failure, and the purpose of the error log. Reading: `docs/README.md` → Error Boundary.
+- **Decision & justification:** I chose one shared boundary in `App.tsx` for now and will split it when search and saved cities become independent interface areas. I kept `ErrorMessage`, `Try again`, `handleReset`, and logging of the error and `ErrorInfo` in `componentDidCatch`. Error triggers stay in test-only components so production UI does not need a test control.
+- **Concepts explained:** A boundary reset retries rendering its children; the failing condition must first be resolved for that retry to recover. Keeping test controls outside the boundary lets the test change that condition while the fallback is visible.
+- **Validation:** `pnpm test` — 25 files and 145 tests passed; `pnpm coverage` — 100% statements, branches, functions, and lines; `pnpm lint`, `pnpm format`, and `pnpm build` passed.
+- **TODO:** Split the shared boundary into independent boundaries when the search and saved-cities areas become separate interface sections. Continue with the saved-locations state decision recorded as pending above.

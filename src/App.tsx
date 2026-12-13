@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
-import { searchLocations } from './entities/location/api/searchLocations';
 import { WeatherPage } from './pages/WeatherPage/WeatherPage';
 
 import './App.css';
+import { ErrorBoundary } from './shared/ui/errorBoundary/ErrorBoundary';
 
 /**
  * Placeholder starting point.
@@ -13,18 +12,9 @@ import './App.css';
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
-  useEffect(() => {
-    searchLocations('Odesa')
-      .then((data) => {
-        console.log('Geocoding response:', data);
-      })
-      .catch((error: unknown) => {
-        console.error('Geocoding error:', error);
-      });
-  }, []);
   return (
-    <main>
+    <ErrorBoundary>
       <WeatherPage />
-    </main>
+    </ErrorBoundary>
   );
 }
