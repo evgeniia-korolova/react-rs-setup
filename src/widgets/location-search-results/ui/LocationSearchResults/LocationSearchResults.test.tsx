@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LocationSearchResults } from './LocationSearchResults';
 import type { LocationWeather } from '../../../../entities/location/model/location-weather';
@@ -38,23 +38,34 @@ function renderLocationSearchResults(
   );
 }
 
-describe('LocationSearchResults', () => {
-  describe('empty results', () => {
-    it('renders nothing when results are empty', () => {
-      const { container } = render(<LocationSearchResults results={[]} onSelect={() => {}} />);
+describe('empty results', () => {
+  it('renders nothing when results are empty', () => {
+    const { container } = render(<LocationSearchResults results={[]} onSelect={() => {}} />);
 
-      expect(container.firstChild).toBeNull();
-    });
+    expect(container.firstChild).toBeNull();
   });
+});
 
-  describe('non-empty results', () => {
-    it('renders a list of location weather cards', () => {
-      renderLocationSearchResults([createResult(1, 'Odesa'), createResult(2, 'Kyiv')]);
+describe('non-empty results', () => {
+  it('renders a list of location weather cards', () => {
+    renderLocationSearchResults([createResult(1, 'Odesa'), createResult(2, 'Kyiv')]);
 
-      expect(screen.getByRole('list')).toBeInTheDocument();
-      expect(screen.getAllByRole('listitem')).toHaveLength(2);
-      expect(screen.getByRole('heading', { name: 'Odesa' })).toBeInTheDocument();
-      expect(screen.getByRole('heading', { name: 'Kyiv' })).toBeInTheDocument();
-    });
+    expect(screen.getByRole('list')).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getByRole('heading', { name: 'Odesa' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Kyiv' })).toBeInTheDocument();
+  });
+});
+
+describe('calls onSelect with the selected location when See details is clicked', () => {
+  it('calls onSelect with the selected location when See details is clicked', () => {
+    const result = createResult(1, 'Odesa');
+    const onSelect = vi.fn();
+
+    renderLocationSearchResults([result], onSelect);
+
+    fireEvent.click(screen.getByRole('button', { name: 'See details' }));
+
+    expect(onSelect).toHaveBeenCalledWith(result.location);
   });
 });
