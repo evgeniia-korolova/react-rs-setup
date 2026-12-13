@@ -1,7 +1,9 @@
 ---
 name: defend
-description: Mock cross-check: question the student about their own code as a reviewer would.
-argument-hint: [path]
+
+description: "Mock cross-check: question the student about their own code as a reviewer would."
+argument-hint: "[path]"
+
 disable-model-invocation: true
 ---
 
