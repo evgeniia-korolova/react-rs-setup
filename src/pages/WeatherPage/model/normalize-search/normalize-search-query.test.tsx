@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { searchLocations } from '../../../../entities/location/api/searchLocations';
+import type { SavedLocation } from '../../../../entities/saved-location/model/saved-location';
 import { WeatherPage } from '../../WeatherPage';
 
 const mockState = vi.hoisted(() => ({
@@ -13,6 +14,16 @@ vi.mock('../../../../entities/location/api/searchLocations', () => ({
 }));
 
 const searchLocationsMock = vi.mocked(searchLocations);
+
+const defaultProps: {
+  savedLocations: SavedLocation[];
+  onSaveLocation: (location: SavedLocation) => void;
+  onRemove: (id: string) => void;
+} = {
+  savedLocations: [],
+  onSaveLocation: vi.fn(),
+  onRemove: vi.fn(),
+};
 
 describe('search query normalization', () => {
   it.each([
@@ -26,7 +37,7 @@ describe('search query normalization', () => {
 
     searchLocationsMock.mockResolvedValue([]);
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), query);
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -41,7 +52,7 @@ describe('empty search query', () => {
   it('does not search when the query contains only whitespace', async () => {
     const user = userEvent.setup();
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), '   ');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -55,7 +66,7 @@ describe('empty search query', () => {
     mockState.sendEmptyQuery.value = true;
 
     try {
-      render(<WeatherPage />);
+      render(<WeatherPage {...defaultProps} />);
 
       await user.click(screen.getByRole('button', { name: 'Search' }));
 

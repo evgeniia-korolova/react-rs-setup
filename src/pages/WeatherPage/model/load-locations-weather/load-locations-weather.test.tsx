@@ -8,6 +8,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor } from '@testing-library/react';
 import { WeatherPage } from '../../WeatherPage';
+import type { SavedLocation } from '../../../../entities/saved-location/model/saved-location';
 
 vi.mock('../../../../entities/weather/api/fetch-location-weather', () => ({
   fetchLocationWeather: vi.fn(),
@@ -19,6 +20,15 @@ vi.mock('../../../../entities/location/api/searchLocations', () => ({
 
 const searchLocationsMock = vi.mocked(searchLocations);
 const fetchLocationWeatherMock = vi.mocked(fetchLocationWeather);
+const defaultProps: {
+  savedLocations: SavedLocation[];
+  onSaveLocation: (location: SavedLocation) => void;
+  onRemove: (id: string) => void;
+} = {
+  savedLocations: [],
+  onSaveLocation: vi.fn(),
+  onRemove: vi.fn(),
+};
 
 const location: GeocodingLocation = {
   id: 1,
@@ -70,7 +80,7 @@ describe('loadLocationsWeather - error handling', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockRejectedValue(new Error('Weather service failed'));
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -85,7 +95,7 @@ describe('loadLocationsWeather - error handling', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockRejectedValue('unexpected failure');
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -119,7 +129,7 @@ describe('loadLocationsWeather - partial failure', () => {
       return Promise.reject(new Error('Weather service failed'));
     });
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -147,7 +157,7 @@ describe('loadLocationsWeather - cancellation', () => {
         }),
     );
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     const input = screen.getByPlaceholderText('Search for a city...');
 
