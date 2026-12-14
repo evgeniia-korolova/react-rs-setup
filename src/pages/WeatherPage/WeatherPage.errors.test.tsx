@@ -5,6 +5,7 @@ import type { GeocodingLocation } from '../../entities/location/model/types/geoc
 import { searchLocations } from '../../entities/location/api/searchLocations';
 import { WeatherPage } from './WeatherPage';
 import { fetchLocationWeather } from '../../entities/weather/api/fetch-location-weather';
+import type { SavedLocation } from '../../entities/saved-location/model/saved-location';
 
 vi.mock('../../entities/location/api/searchLocations', () => ({
   searchLocations: vi.fn(),
@@ -16,6 +17,15 @@ vi.mock('../../entities/weather/api/fetch-location-weather', () => ({
 
 const searchLocationsMock = vi.mocked(searchLocations);
 const fetchLocationWeatherMock = vi.mocked(fetchLocationWeather);
+const defaultProps: {
+  savedLocations: SavedLocation[];
+  onSaveLocation: (location: SavedLocation) => void;
+  onRemove: (id: string) => void;
+} = {
+  savedLocations: [],
+  onSaveLocation: vi.fn(),
+  onRemove: vi.fn(),
+};
 
 const location: GeocodingLocation = {
   id: 1,
@@ -42,7 +52,7 @@ describe('weather errors', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockResolvedValue(weatherErrorResult);
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -67,7 +77,7 @@ describe('weather cancellation', () => {
         }),
     );
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     const input = screen.getByPlaceholderText('Search for a city...');
 
@@ -103,7 +113,7 @@ describe('search errors', () => {
       )
       .mockResolvedValueOnce([]);
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     const input = screen.getByPlaceholderText('Search for a city...');
 
@@ -128,7 +138,7 @@ describe('search errors', () => {
 
     searchLocationsMock.mockRejectedValue(new Error('Location search failed'));
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -141,7 +151,7 @@ describe('search errors', () => {
 
     searchLocationsMock.mockRejectedValue('unexpected failure');
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
