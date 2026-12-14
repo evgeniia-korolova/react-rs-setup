@@ -1,9 +1,12 @@
 import type { LocationWeather } from '../../entities/location/model/location-weather';
 import type { GeocodingLocation } from '../../entities/location/model/types/geocoding-location.interface';
+import type { SavedLocation } from '../../entities/saved-location/model/saved-location';
 import type { DailyForecast } from '../../entities/weather/model/daily-forecast';
+import type { Units } from '../../entities/weather/model/units';
 import { Loader } from '../../shared/ui/Loader/Loader';
 import { LocationSearchResults } from '../location-search-results/ui/LocationSearchResults/LocationSearchResults';
 import { WeatherDetails } from '../weather-details/WeatherDetails';
+import './WeatherPageMain.css';
 
 interface WeatherPageMainProps {
   locations: LocationWeather[];
@@ -15,6 +18,10 @@ interface WeatherPageMainProps {
   isForecastLoading: boolean;
   forecastError: string | null;
   selectedLocation: GeocodingLocation | null;
+  savedLocations: SavedLocation[];
+  onSaveLocation: (location: SavedLocation) => void;
+  onRemove: (id: string) => void;
+  currentUnits: Units;
 }
 
 export function WeatherPageMain({
@@ -27,6 +34,10 @@ export function WeatherPageMain({
   forecast,
   isForecastLoading,
   forecastError,
+  savedLocations,
+  onSaveLocation,
+  onRemove,
+  currentUnits,
 }: WeatherPageMainProps) {
   return (
     <section className="weather-page__results">
@@ -54,6 +65,10 @@ export function WeatherPageMain({
           forecast={forecast}
           isLoading={isForecastLoading}
           error={forecastError}
+          savedLocations={savedLocations}
+          onSaveLocation={onSaveLocation}
+          onRemove={onRemove}
+          currentUnits={currentUnits}
         />
       )}
     </section>

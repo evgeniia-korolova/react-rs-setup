@@ -17,6 +17,8 @@ body {
   min-height: 100vh;
   font-family: Arial, sans-serif;
   line-height: 1.5;
+  color: #1e293b;
+  background: #a0ccf8;
 }
 
 button,
@@ -30,10 +32,19 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+ul {
+  list-style: none;
 }
 
 .visually-hidden {
@@ -49,7 +60,21 @@ svg {
 }
 
 .app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-items: start;
+  gap: 24px;
+  max-width: 1600px;
+  min-height: 100vh;
+  margin: 0 auto;
   padding: 24px 32px;
+}
+
+@media (width < 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
 }
 
 @media (width < 768px) {

@@ -48,6 +48,12 @@ vi.mock('../../widgets/location-search/LocationSearch/LocationSearch', async (im
 const searchLocationsMock = vi.mocked(searchLocations);
 const fetchLocationWeatherMock = vi.mocked(fetchLocationWeather);
 
+const defaultProps = {
+  savedLocations: [],
+  onSaveLocation: vi.fn(),
+  onRemove: vi.fn(),
+};
+
 const location: GeocodingLocation = {
   id: 1,
   name: 'Odesa',
@@ -79,13 +85,13 @@ afterEach(() => {
 
 describe('initial state', () => {
   it('renders the page heading', () => {
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     expect(screen.getByRole('heading', { name: 'Weather Dashboard' })).toBeInTheDocument();
   });
 
   it('renders the location search form', () => {
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     expect(screen.getByPlaceholderText('Search for a city...')).toBeInTheDocument();
 
@@ -93,7 +99,7 @@ describe('initial state', () => {
   });
 
   it('does not display results or messages before searching', () => {
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -115,7 +121,7 @@ describe('search states', () => {
       }),
     );
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -130,7 +136,7 @@ describe('search states', () => {
 
     searchLocationsMock.mockResolvedValue([]);
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'unknown city');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -150,7 +156,7 @@ describe('weather loading', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockReturnValue(new Promise(() => {}));
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -185,7 +191,7 @@ describe('weather loading', () => {
       }),
     );
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
@@ -203,12 +209,30 @@ describe('weather loading', () => {
     searchLocationsMock.mockResolvedValue([location]);
     fetchLocationWeatherMock.mockResolvedValue(weatherResult);
 
-    render(<WeatherPage />);
+    render(<WeatherPage {...defaultProps} />);
 
     await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
     await user.click(screen.getByRole('button', { name: 'Search' }));
 
     expect(await screen.findByText('18 °C')).toBeInTheDocument();
     expect(screen.queryByText('Loading weather...')).not.toBeInTheDocument();
+  });
+});
+
+describe('location selection', () => {
+  it('displays weather details after selecting a location', async () => {
+    const user = userEvent.setup();
+
+    searchLocationsMock.mockResolvedValue([location]);
+    fetchLocationWeatherMock.mockResolvedValue(weatherResult);
+
+    render(<WeatherPage {...defaultProps} />);
+
+    await user.type(screen.getByPlaceholderText('Search for a city...'), 'odesa');
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+
+    await user.click(await screen.findByRole('button', { name: 'See details' }));
+
+    expect(screen.getByRole('button', { name: 'Save location' })).toBeInTheDocument();
   });
 });

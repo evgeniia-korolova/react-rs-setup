@@ -73,3 +73,37 @@
 - **Validation:** The new repeated-query test passed after being added. The student had previously reported that the full check suite passed before this test was added; the full suite was not rerun afterward.
 - **TODO:** None for this review item. Saved locations and further Error Boundary work remain for the separately planned block.
 - **Skills used:** /review
+
+## 2026-12-14 — Comparing `useState` and `useReducer`
+
+- **Did:** Explained the purpose and update models of `useState` and `useReducer`, with a small counter example outside the Weather Dashboard.
+- **Options considered:** Compared direct state updates/updater functions with dispatching actions to a reducer; discussed complexity, transition organization, and common mistakes. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** Unresolved (not student's call) — the student requested a conceptual explanation and explicitly did not ask for a task-specific choice.
+- **Concepts explained:** State setters schedule a replacement value (or calculate it from pending state); a reducer receives the current state and an action and returns the next state. Reducers should be pure; state must not be mutated in place.
+- **TODO:** Student to explain the difference in their own words.
+- **Skills used:** /explain
+
+## 2026-12-14 — Saved-locations state tool
+
+- **Did:** Chose `useReducer` for the saved-locations collection; no implementation changes were made in this step.
+- **Options considered:** `useState` or `useReducer`. Weighed how add, remove, refetch, and per-location loading/success/error transitions remain consistent as the collection changes, and how update logic can be tested in isolation. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** I chose `useReducer` because saved locations have several change scenarios that all affect one related state structure, and I want the rules for those changes in one place.
+- **Concepts explained:** `useState` sets a value or computes it from pending state; `useReducer` dispatches named actions to a reducer that returns the next state.
+- **TODO:** Sketch the saved-locations state transitions and action payloads before implementation.
+
+## 2026-12-14 — Saved-locations reducer plan
+
+- **Did:** Drafted the reducer state as `SavedLocation[]` and listed `add`, `remove`, `updateUnits`, `refresh`, `refreshSuccess`, and `refreshError` actions. Defined immutable updates by `id`, duplicate prevention by coordinates, and kept API and `localStorage` work outside the reducer.
+- **Options considered:** The student outlined named actions and per-location transitions. Criteria stated: update the related collection immutably, leave state unchanged when the target id is absent, and keep the reducer free of side effects. Reading: `docs/TASK.md` → Feature 4 and `docs/hooks.md` → Advanced Hooks (`useReducer`).
+- **Decision & justification:** The student plans the listed actions and a pure reducer; their stated rule is that the reducer only calculates the next state, while requests and persistence remain outside it.
+- **Concepts explained:** The reducer handles state transitions; effects and storage operations belong outside the pure reducer function.
+- **TODO:** Decide whether a refresh retains or clears cached weather while loading and after an error, and whether `updateUnits` only changes display units or also triggers a fetch. Use the fixed `SavedLocation` shape from `docs/TASK.md` when defining the state type.
+
+## 2026-12-14 — Refresh saved weather on unit changes and validate stored data
+
+- **Did:** Updated `updateUnits` to save the new units, clear cached weather and the prior error, and set the location to `loading`, so the per-location effect requests fresh data. Updated the App behavior test. Expanded localStorage validation to check weather field types and the optional error value, with valid and invalid nested-data cases.
+- **Options considered:** Keep cached values after a unit change or clear them and refetch; accept saved weather based on the outer location fields or validate its nested fields too. Considered whether displayed values match their labels and whether parsed storage satisfies the `SavedLocation` type. Reading: `docs/TASK.md` → Features 4–6 and `docs/hooks.md` → Basic Hooks (`useEffect`) / Advanced Hooks (`useReducer`).
+- **Decision & justification:** I clear the old weather and set `loading` when units change so the new request uses those units; I validate nested weather and error fields so malformed stored data is rejected.
+- **Concepts explained:** A state transition can invalidate cached data and trigger a request through the card's effect; a runtime type guard must check nested values before claiming the full object type.
+- **Validation:** The student reported formatter, lint, and full test coverage at 100% passed. No checks were rerun.
+- **TODO:** Strengthen the reducer unit test for `updateUnits`: assert that cached weather and the previous error are cleared when units change. The App test already checks the loading status.
