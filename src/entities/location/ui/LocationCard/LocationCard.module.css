@@ -1,0 +1,21 @@
+.locationCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.locationCardName {
+  height: 2lh;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 18px;
+}
+
+.locationCardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px 8px;
+  color: #64748b;
+  font-size: 12px;
+}

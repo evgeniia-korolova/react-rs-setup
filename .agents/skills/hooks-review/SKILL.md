@@ -1,9 +1,7 @@
 ---
 name: hooks-review
 description: Review the student's hooks usage (rules of hooks, effects, cleanup, custom hooks) — findings only.
-
 argument-hint: "[path]"
-
 disable-model-invocation: true
 ---
 

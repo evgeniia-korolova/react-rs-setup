@@ -1,0 +1,48 @@
+.weatherCardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weatherCardCondition {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.weatherCardIcon {
+  flex-shrink: 0;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.weatherCardDescription {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.weatherCardMetrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weatherCardItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.weatherCardLabel {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.weatherCardValue {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}

@@ -1,0 +1,15 @@
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weather-card--error {
+  color: #b45309;
+}
+
+.weather-card__item {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 12px;
+}
