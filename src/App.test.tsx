@@ -136,3 +136,23 @@ describe('App - removing locations', () => {
     expect(screen.queryByText(/Odesa:/u)).not.toBeInTheDocument();
   });
 });
+
+describe('App - Error Boundary', () => {
+  it('catches an error triggered by the test button', async () => {
+    const user = userEvent.setup();
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Test Error Boundary' }));
+
+    expect(screen.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
+    expect(consoleError).toHaveBeenCalledWith(
+      'ErrorBoundary caught an error:',
+      expect.any(Error),
+      expect.any(Object),
+    );
+
+    consoleError.mockRestore();
+  });
+});

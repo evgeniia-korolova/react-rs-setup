@@ -11,7 +11,7 @@ import {
 } from './entities/saved-location/model/saved-location-reducer';
 import { SavedLocations } from './widgets/saved-locations/SavedLocations';
 import { useSyncLocalStorage } from './shared/lib/use-local-storage/use-sync-local-storage';
-import { useReducer } from 'react';
+import { useReducer, useState } from 'react';
 
 const SAVED_LOCATIONS_KEY = 'saved-locations';
 
@@ -85,11 +85,26 @@ function AppContent() {
   );
 }
 
+function ErrorBoundaryTestButton() {
+  const [shouldThrow, setShouldThrow] = useState(false);
+
+  if (shouldThrow) {
+    throw new Error('Error Boundary test error');
+  }
+
+  return (
+    <button type="button" onClick={() => setShouldThrow(true)}>
+      Test Error Boundary
+    </button>
+  );
+}
+
 export function App() {
   return (
     <ErrorBoundary>
       <div className="app">
         <AppContent />
+        <ErrorBoundaryTestButton />
       </div>
     </ErrorBoundary>
   );

@@ -107,3 +107,21 @@
 - **Concepts explained:** A state transition can invalidate cached data and trigger a request through the card's effect; a runtime type guard must check nested values before claiming the full object type.
 - **Validation:** The student reported formatter, lint, and full test coverage at 100% passed. No checks were rerun.
 - **TODO:** Strengthen the reducer unit test for `updateUnits`: assert that cached weather and the previous error are cleared when units change. The App test already checks the loading status.
+
+## 2026-12-14 — Error Boundary test trigger
+
+- **Did:** Added `ErrorBoundaryTestButton` inside `App`, which throws during render after a click. Added an App test that clicks it and checks the fallback heading and `console.error` call.
+- **Options considered:** Keep the trigger in a test-only component or place it in the rendered App. Considered demonstrating the boundary through a user action and whether a test control should appear in the application. Reading: `docs/README.md` → Error Boundary.
+- **Decision & justification:** Unresolved — the current implementation places the trigger in `App`, while the earlier recorded decision kept error triggers in test-only components. This review did not receive a justification for changing that decision.
+- **Concepts explained:** An Error Boundary catches render errors from descendants; updating the test button's state causes its child component to render and throw beneath the boundary.
+- **Validation:** `pnpm.cmd test -- src/App.test.tsx` completed successfully; Vitest reported 41 files and 329 tests passed. The test code asserts the fallback heading and log call. Existing ErrorBoundary tests assert the GIF and `Try again` control. Coverage percentages were not rerun.
+- **TODO:** Ensure the `console.error` spy is restored even if an assertion fails. Clarify the changed placement decision against the earlier test-only choice.
+- **Skills used:** /review
+
+## 2026-12-14 — Keep the Error Boundary test button in App
+
+- **Did:** Resolved the open placement question for `ErrorBoundaryTestButton`; it remains available in `App` so a reviewer can trigger the fallback from the running application.
+- **Options considered:** Keep the trigger in test-only code or expose it in the application. Considered Feature 7's demonstration requirement and the need for a reviewer to trigger and see the fallback. Reading: `docs/TASK.md` → Feature 7 and `docs/README.md` → Error Boundary.
+- **Decision & justification:** I chose to keep `ErrorBoundaryTestButton` in `App`. Feature 7 requires a test button, and a reviewer must be able to trigger the error in the running application and see the fallback; a test-only trigger would not demonstrate that flow.
+- **Concepts explained:** None.
+- **TODO:** Ensure the `console.error` spy is restored even if an assertion fails.
