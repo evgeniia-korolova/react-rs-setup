@@ -1,5 +1,6 @@
 import { formatWeatherValue } from '../../lib/format-weather-value';
 import type { Units } from '../../model/units';
+import styles from './WeatherCardContent.module.css';
 
 interface WeatherCardContentProps {
   temperature: number;
@@ -7,6 +8,7 @@ interface WeatherCardContentProps {
   windSpeed: number;
   units: Units;
   description: string;
+  icon: string;
 }
 
 function getWeatherUnitLabels(units: Units) {
@@ -29,30 +31,41 @@ export function WeatherCardContent({
   windSpeed,
   units,
   description,
+  icon,
 }: WeatherCardContentProps) {
   const labels = getWeatherUnitLabels(units);
 
   return (
-    <>
-      <div className="weather-card__item">
-        <span className="weather-card__label">Temperature:</span>
-        <span className="weather-card__value">
-          {formatWeatherValue(temperature)} {labels.temperature}
+    <div className={styles.weatherCardContent}>
+      <div className={styles.weatherCardCondition}>
+        <span className={styles.weatherCardIcon} aria-hidden="true">
+          {icon}
         </span>
+        <p className={styles.weatherCardDescription}>{description}</p>
       </div>
-      <div className="weather-card__item">
-        <span className="weather-card__label">Precipitation:</span>
-        <span className="weather-card__value">
-          {formatWeatherValue(precipitation)} {labels.precipitation}
-        </span>
-      </div>
-      <div className="weather-card__item">
-        <span className="weather-card__label">Wind:</span>
-        <span className="weather-card__value">
-          {formatWeatherValue(windSpeed)} {labels.windSpeed}
-        </span>
-      </div>
-      <p>{description}</p>
-    </>
+
+      <dl className={styles.weatherCardMetrics}>
+        <div className={styles.weatherCardItem}>
+          <dt className={styles.weatherCardLabel}>Temperature</dt>
+          <dd className={styles.weatherCardValue}>
+            {formatWeatherValue(temperature)} {labels.temperature}
+          </dd>
+        </div>
+
+        <div className={styles.weatherCardItem}>
+          <dt className={styles.weatherCardLabel}>Precipitation</dt>
+          <dd className={styles.weatherCardValue}>
+            {formatWeatherValue(precipitation)} {labels.precipitation}
+          </dd>
+        </div>
+
+        <div className={styles.weatherCardItem}>
+          <dt className={styles.weatherCardLabel}>Wind</dt>
+          <dd className={styles.weatherCardValue}>
+            {formatWeatherValue(windSpeed)} {labels.windSpeed}
+          </dd>
+        </div>
+      </dl>
+    </div>
   );
 }

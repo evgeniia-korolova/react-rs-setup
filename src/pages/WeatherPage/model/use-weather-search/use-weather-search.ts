@@ -1,18 +1,15 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type RefObject,
-  type SetStateAction,
-} from 'react';
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { LocationWeather } from '../../../../entities/location/model/location-weather';
 import type { Units } from '../../../../entities/weather/model/units';
 import { loadLocationsWeather } from '../load-locations-weather/load-locations-weather';
 import type { GeocodingLocation } from '../../../../entities/location/model/types/geocoding-location.interface';
 import { searchLocations } from '../../../../entities/location/api/searchLocations';
 import { normalizeSearchQuery } from '../normalize-search/normalize-search-query';
+
+interface SearchRequest {
+  query: string;
+  units: Units;
+}
 
 function getSearchErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Failed to search locations';
@@ -35,22 +32,16 @@ async function loadFoundLocations(
 }
 
 async function executeWeatherSearch(
-  query: string,
-  units: Units,
-  abortControllerRef: RefObject<AbortController | null>,
+  request: SearchRequest,
+  controller: AbortController,
   setLocations: Dispatch<SetStateAction<LocationWeather[]>>,
   setIsLoading: Dispatch<SetStateAction<boolean>>,
   setError: Dispatch<SetStateAction<string | null>>,
   setHasSearched: Dispatch<SetStateAction<boolean>>,
 ) {
-  const normalizedQuery = normalizeSearchQuery(query);
+  const normalizedQuery = normalizeSearchQuery(request.query);
 
   if (!normalizedQuery) return;
-
-  abortControllerRef.current?.abort();
-
-  const controller = new AbortController();
-  abortControllerRef.current = controller;
 
   setIsLoading(true);
   setError(null);
@@ -67,16 +58,12 @@ async function executeWeatherSearch(
     setError(getSearchErrorMessage(searchError));
     return;
   } finally {
-    if (abortControllerRef.current === controller) {
+    if (!controller.signal.aborted) {
       setIsLoading(false);
     }
   }
 
-  await loadFoundLocations(foundLocations, controller, units, setHasSearched, setLocations);
-}
-
-function abortCurrentSearch(abortControllerRef: RefObject<AbortController | null>) {
-  abortControllerRef.current?.abort();
+  await loadFoundLocations(foundLocations, controller, request.units, setHasSearched, setLocations);
 }
 
 export function useWeatherSearch(units: Units) {
@@ -84,24 +71,29 @@ export function useWeatherSearch(units: Units) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
-
-  const abortControllerRef = useRef<AbortController | null>(null);
+  const [searchRequest, setSearchRequest] = useState<SearchRequest | null>(null);
 
   useEffect(() => {
-    return () => abortCurrentSearch(abortControllerRef);
-  }, []);
+    if (!searchRequest) return;
+
+    const controller = new AbortController();
+
+    void executeWeatherSearch(
+      searchRequest,
+      controller,
+      setLocations,
+      setIsLoading,
+      setError,
+      setHasSearched,
+    );
+
+    return () => controller.abort();
+  }, [searchRequest]);
 
   const handleSearch = useCallback(
-    (query: string) =>
-      executeWeatherSearch(
-        query,
-        units,
-        abortControllerRef,
-        setLocations,
-        setIsLoading,
-        setError,
-        setHasSearched,
-      ),
+    (query: string) => {
+      setSearchRequest({ query, units });
+    },
     [units],
   );
 

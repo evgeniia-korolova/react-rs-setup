@@ -30,17 +30,24 @@ const createResult = (id: number, name: string): LocationWeather => ({
 function renderLocationSearchResults(
   results: LocationWeather[],
   onSelect: (location: GeocodingLocation) => void = () => {},
+  selectedLocationId: number | null = null,
 ) {
   return render(
     <UnitsContext.Provider value={{ units: 'metric', setUnits: () => {} }}>
-      <LocationSearchResults results={results} onSelect={onSelect} />
+      <LocationSearchResults
+        results={results}
+        onSelect={onSelect}
+        selectedLocationId={selectedLocationId}
+      />
     </UnitsContext.Provider>,
   );
 }
 
 describe('empty results', () => {
   it('renders nothing when results are empty', () => {
-    const { container } = render(<LocationSearchResults results={[]} onSelect={() => {}} />);
+    const { container } = render(
+      <LocationSearchResults results={[]} onSelect={() => {}} selectedLocationId={null} />,
+    );
 
     expect(container.firstChild).toBeNull();
   });
@@ -67,5 +74,21 @@ describe('calls onSelect with the selected location when See details is clicked'
     fireEvent.click(screen.getByRole('button', { name: 'See details' }));
 
     expect(onSelect).toHaveBeenCalledWith(result.location);
+  });
+});
+
+describe('selected location', () => {
+  it('displays Selected for the selected location', () => {
+    renderLocationSearchResults([createResult(1, 'Odesa'), createResult(2, 'Kyiv')], () => {}, 1);
+
+    expect(screen.getByRole('button', { name: 'Selected' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    expect(screen.getByRole('button', { name: 'See details' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   });
 });

@@ -6,17 +6,27 @@ import type { Units } from '../../entities/weather/model/units';
 import { WeatherPageHeader } from '../../widgets/weatherPageHeader/WeatherPageHeader';
 import { WeatherPageMain } from '../../widgets/weatherPageMain/WeatherPageMain';
 import { UnitsContext } from './model/units-context/UnitsContext';
+import type { SelectedLocation } from './model/use-weather-details/selected-location';
+import { useWeatherDetails } from './model/use-weather-details/use-weather-details';
 
 export function WeatherPage() {
-  const [selectedLocation, setSelectedLocation] = useState<GeocodingLocation | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<SelectedLocation | null>(null);
 
   const [currentUnits, setCurrentUnits] = useState<Units>('metric');
 
   const { locations, isLoading, error, hasSearched, handleSearch } = useWeatherSearch(currentUnits);
 
+  const {
+    forecast,
+    isLoading: isForecastLoading,
+    error: forecastError,
+  } = useWeatherDetails(selectedLocation);
+
   const handleSelect = (location: GeocodingLocation): void => {
-    setSelectedLocation(location);
-    console.log(selectedLocation);
+    setSelectedLocation({
+      location,
+      units: currentUnits,
+    });
   };
 
   return (
@@ -35,6 +45,10 @@ export function WeatherPage() {
           error={error}
           hasSearched={hasSearched}
           onSelect={handleSelect}
+          forecast={forecast}
+          isForecastLoading={isForecastLoading}
+          forecastError={forecastError}
+          selectedLocation={selectedLocation?.location ?? null}
         />
       </UnitsContext.Provider>
 

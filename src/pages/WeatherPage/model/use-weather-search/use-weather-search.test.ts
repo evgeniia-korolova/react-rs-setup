@@ -252,3 +252,23 @@ describe('useWeatherSearch unmount', () => {
     expect(searchSignal?.aborted).toBe(true);
   });
 });
+
+describe('useWeatherSearch repeated query', () => {
+  it('runs a new search when the same query is submitted again', () => {
+    searchLocationsMock.mockResolvedValue([]);
+
+    const { result } = renderHook(() => useWeatherSearch('metric'));
+
+    act(() => {
+      result.current.handleSearch('Odesa');
+    });
+
+    act(() => {
+      result.current.handleSearch('Odesa');
+    });
+
+    expect(searchLocationsMock).toHaveBeenCalledTimes(2);
+    expect(searchLocationsMock).toHaveBeenNthCalledWith(1, 'Odesa', expect.any(AbortSignal));
+    expect(searchLocationsMock).toHaveBeenNthCalledWith(2, 'Odesa', expect.any(AbortSignal));
+  });
+});

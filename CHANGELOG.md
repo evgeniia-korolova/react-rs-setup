@@ -43,3 +43,33 @@
 - **Decision & justification:** The API region value omits “область”, so appending “region” is intentional in the UI. I chose `useContext` for units to avoid prop drilling.
 - **Concepts explained:** Not recorded.
 - **TODO:** Finish the selected-location details flow. Discuss and decide where `UnitsContext` should live, then address that dependency in a separate commit. First update from the original template and review its testing instructions; decide whether additional tests are needed in a separate commit.
+
+## 2026-12-14 — Full branch review
+
+- **Did:** Reviewed the committed branch diff from `functional-components` to `HEAD` and the current working tree, including untracked files. Rechecked task requirements, test behavior, asynchronous flows, typing, architecture, and repository conventions. No implementation files were changed.
+- **Options considered:** No implementation alternatives were considered or accepted during this review. Findings are recorded for the student to evaluate against `docs/TASK.md`, `docs/hooks.md`, and the Error Boundary and testing links in `docs/README.md`.
+- **Decision & justification:** Unresolved (not student's call) — this review records findings only; no implementation choice was requested or attributed.
+- **Concepts explained:** No new implementation concepts were discussed.
+- **Validation:** `pnpm.cmd test` — 35 files and 243 tests passed; `pnpm.cmd coverage` — 99.6% statements, 99.55% branches, 98.76% functions, and 99.58% lines; `pnpm.cmd lint`, `pnpm.cmd format`, `pnpm.cmd build`, and `pnpm.cmd verify:harness` passed. Plain `pnpm test` was blocked by the PowerShell execution policy, so the equivalent `pnpm.cmd` command was used.
+- **TODO:** Review the task's saved-location persistence requirement and the Error Boundary test trigger. Saved locations and further Error Boundary work remain for the separately planned block.
+- **Skills used:** /review
+
+## 2026-12-14 — Effect-driven search and stale forecast cancellation
+
+- **Did:** Moved the search request lifecycle into `useEffect` keyed by a request object; its cleanup aborts the active controller, which is also passed through location-weather loading. Added an aborted-signal guard before storing forecast results and a test that resolves the old forecast successfully after selecting another location.
+- **Options considered:** Start requests directly from the search handler or update request state and let an effect own the request lifecycle. For the forecast, allow a completed response to update state or ignore it after cancellation. Considered Feature 6's effect requirement, cleanup on replacement/unmount, and stale-response safety; reading: `docs/hooks.md` → Basic Hooks (`useEffect`).
+- **Decision & justification:** I chose the effect-driven request lifecycle because Feature 6 requires `useEffect`; I added the post-await abort check so a late successful forecast cannot overwrite the newer selection.
+- **Concepts explained:** An effect cleanup runs before the effect is re-established for a changed request and when the component unmounts; checking the signal after an awaited request prevents a late completion from committing stale data.
+- **Validation:** The student reported `pnpm.cmd test`, `pnpm.cmd coverage`, `pnpm.cmd lint`, `pnpm.cmd format`, `pnpm.cmd build`, and `pnpm.cmd verify:harness` all passed. No checks were rerun for this review.
+- **TODO:** Add explicit coverage for repeating a search with the exact same query; the current request object makes the effect run again, but the tests do not assert that scenario. Saved locations and further Error Boundary work remain for the separately planned block.
+- **Skills used:** /review
+
+## 2026-12-14 — Repeated-query regression test
+
+- **Did:** Added a hook test that submits `Odesa` twice and verifies two location-search calls; removed the obsolete commented `abortControllerRef` parameter from `use-weather-search.ts`.
+- **Options considered:** Rely on the request object's identity to trigger the effect again, or add a regression test that observes a second API call for the same query. Considered repeat-search behavior and the testing guidance in `docs/README.md` → Vitest / React Testing Library.
+- **Decision & justification:** I added the regression test so submitting the same query is explicitly verified to start a new search.
+- **Concepts explained:** A new request object changes the effect dependency even when its query string is unchanged.
+- **Validation:** The new repeated-query test passed after being added. The student had previously reported that the full check suite passed before this test was added; the full suite was not rerun afterward.
+- **TODO:** None for this review item. Saved locations and further Error Boundary work remain for the separately planned block.
+- **Skills used:** /review

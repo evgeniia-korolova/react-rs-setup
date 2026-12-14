@@ -7,6 +7,7 @@ import {
 } from '../../lib/convert-units';
 
 import { getWeatherDescription } from '../../lib/get-weather-description';
+import { getWeatherIcon } from '../../lib/get-weather-icon';
 import type { Units } from '../../model/units';
 import './WeatherCard.css';
 import { WeatherCardContent } from './WeatherCardContent';
@@ -25,6 +26,7 @@ function getWeatherCardData(weather: NonNullable<LocationWeather['weather']>, di
     precipitation: convertPrecipitation(precipitation, units, displayUnits),
     windSpeed: convertWindSpeed(windSpeed, units, displayUnits),
     description: getWeatherDescription(code),
+    icon: getWeatherIcon(code),
   };
 }
 
@@ -51,6 +53,7 @@ export function WeatherCard({ result }: WeatherCardProps) {
         windSpeed={data.windSpeed}
         units={displayUnits}
         description={data.description}
+        icon={data.icon}
       />
     </div>
   );
