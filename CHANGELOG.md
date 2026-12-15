@@ -25,3 +25,12 @@
 - **Concepts explained:** A local import scopes the environment API to the Playwright config; it does not add global Node types to the browser project.
 - **Skills used:** /debug-coach
 - **TODO:** Confirm the `process` diagnostic is cleared in VS Code; the file remains outside the configured projects.
+
+## 2026-12-15 — TanStack generated route tree formatting
+
+- **Did:** Added `tsr.config.json` with `semicolons: true`; `pnpm build` regenerated `src/routeTree.gen.ts` in Oxfmt-compatible style, and `pnpm format` passed.
+- **Options considered:** Set the generator's `semicolons` option through `tsr.config.json`, or exclude the generated file with `.prettierignore`. Compared consistent formatting of generated output with excluding generated code from formatter checks. Read the TanStack File-Based Routing API Reference and Oxfmt Ignore Files documentation.
+- **Decision & justification:** I choose option 1 because it preserves one style across the project and future route changes won't recreate the formatting problem.
+- **Concepts explained:** The installed generator supports `semicolons` in `tsr.config.json`; the current generated file differs from Oxfmt output only by missing semicolons.
+- **Skills used:** /debug-coach
+- **TODO:** None.
