@@ -1,0 +1,39 @@
+import { mapCharacterList } from '../model/mappers/map-character-list';
+import type { CharacterList } from '../model/types/character-list';
+import { isCharacterListResponseDTO } from '../model/validators/is-character-list-response-dto';
+
+const API_URL = 'https://rickandmortyapi.com/api/character';
+
+interface GetCharactersParams {
+  page: number;
+  search: string;
+  signal?: AbortSignal;
+}
+
+export async function getCharacters({
+  page,
+  search,
+  signal,
+}: GetCharactersParams): Promise<CharacterList> {
+  const url = new URL(API_URL);
+
+  url.searchParams.set('page', String(page));
+
+  if (search.trim()) {
+    url.searchParams.set('name', search.trim());
+  }
+
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch characters: ${response.status}`);
+  }
+
+  const data: unknown = await response.json();
+
+  if (!isCharacterListResponseDTO(data)) {
+    throw new Error('Invalid characters response');
+  }
+
+  return mapCharacterList(data);
+}
