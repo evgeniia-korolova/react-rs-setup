@@ -1,7 +1,9 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useNavigation } from 'react-router';
 import styles from './RootLayout.module.css';
+import { Loader } from '../../shared/ui/loader/Loader';
 
 export function RootLayout() {
+  const navigation = useNavigation();
   return (
     <>
       <header className={styles.header}>
@@ -16,6 +18,7 @@ export function RootLayout() {
         </nav>
       </header>
       <main className={styles.main}>
+        {navigation.state === 'loading' && <Loader size="small" />}
         <Outlet />
       </main>
     </>

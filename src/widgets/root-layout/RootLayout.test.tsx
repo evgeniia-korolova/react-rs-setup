@@ -1,20 +1,25 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 import { RootLayout } from './RootLayout';
 import styles from './RootLayout.module.css';
 
 function renderRootLayout(initialEntry: string) {
-  return render(
-    <MemoryRouter initialEntries={[initialEntry]}>
-      <Routes>
-        <Route path="/" element={<RootLayout />}>
-          <Route index element={<div />} />
-          <Route path="about" element={<div />} />
-        </Route>
-      </Routes>
-    </MemoryRouter>,
+  const router = createMemoryRouter(
+    [
+      {
+        path: '/',
+        element: <RootLayout />,
+        children: [
+          { index: true, element: <div /> },
+          { path: 'about', element: <div /> },
+        ],
+      },
+    ],
+    { initialEntries: [initialEntry] },
   );
+
+  return render(<RouterProvider router={router} />);
 }
 
 describe('RootLayout', () => {
@@ -30,5 +35,49 @@ describe('RootLayout', () => {
 
     expect(screen.getByRole('link', { name: 'About' })).toHaveClass(styles.active);
     expect(screen.getByRole('link', { name: 'Home' })).not.toHaveClass(styles.active);
+  });
+});
+
+describe('RootLayout loading state', () => {
+  it('renders the loader while navigation is loading', async () => {
+    let resolveLoader: (() => void) | undefined;
+    let navigationPromise: Promise<void> = Promise.resolve();
+
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: <RootLayout />,
+          children: [
+            { index: true, element: <div /> },
+            {
+              path: 'about',
+              loader: () =>
+                new Promise<void>((resolve) => {
+                  resolveLoader = resolve;
+                }),
+              element: <div />,
+            },
+          ],
+        },
+      ],
+      { initialEntries: ['/'] },
+    );
+
+    render(<RouterProvider router={router} />);
+
+    act(() => {
+      navigationPromise = router.navigate('/about');
+    });
+
+    expect(resolveLoader).toBeDefined();
+    expect(document.querySelector('.loader--small')).toBeInTheDocument();
+
+    await act(async () => {
+      resolveLoader?.();
+      await navigationPromise;
+    });
+
+    expect(document.querySelector('.loader--small')).not.toBeInTheDocument();
   });
 });
