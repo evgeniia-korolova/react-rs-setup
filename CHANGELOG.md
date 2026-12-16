@@ -75,3 +75,11 @@
 - **Concepts explained:** The input can remain locally editable while the URL remains the committed search state; listening for URL changes keeps the two aligned after history navigation.
 - **Skills used:** /review
 - **TODO:** None for search field synchronization. Feature 4, Feature 6, and Feature 9 remain open.
+
+## 2026-12-17 — Separate the index state from character details
+
+- **Did:** Decided that the index route will show `Select a character to view details`, while `characters/:characterId` will render `CharacterDetails` using data from its own loader. The list remains in the parent `HomePage`.
+- **Options considered:** Use separate index and detail route components; keep one component and read a specific route's loader data with `useRouteLoaderData`; or pass parent data through `Outlet context`. Considered route-specific responsibilities, whether details need parent list data, and the complexity of handling a missing character on the index route. Read `docs/router.md` → Navigation and Outlet / Hooks, and the React Router references for `useLoaderData`, `useRouteLoaderData`, and `Outlet` context.
+- **Decision & justification:** I decided to separate the routes: the index route represents the no-selection state, and the character route uses its own loader for the selected character. Each route then owns its state; the list stays in the parent `HomePage`, and there is no need for `Outlet context` or `useRouteLoaderData` here.
+- **Concepts explained:** `useLoaderData` reads data for the route with the loader; `Outlet` renders the matched child route inside its parent, preserving the parent's list layout.
+- **TODO:** Implement the route split and the index placeholder. Feature 4 remains in progress until its required detail behavior is implemented and tested.
