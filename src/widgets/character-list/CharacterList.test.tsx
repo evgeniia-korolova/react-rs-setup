@@ -1,11 +1,31 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import type { Character } from '../../entities/character/model/types/character';
 import CharacterList from './CharacterList';
 
-describe('CharacterList', () => {
-  it('renders the character list placeholder', () => {
-    render(<CharacterList />);
+const character = {
+  id: 1,
+  name: 'Rick Sanchez',
+  status: 'Alive',
+  species: 'Human',
+  type: null,
+  gender: 'Male',
+  origin: { name: 'Earth', url: '' },
+  location: { name: 'Earth', url: '' },
+  image: 'https://example.com/rick.jpg',
+  episodes: [],
+} satisfies Character;
 
-    expect(screen.getByText('Character List')).toBeInTheDocument();
+describe('CharacterList', () => {
+  it('renders character cards', () => {
+    render(<CharacterList characters={[character]} />);
+
+    expect(screen.getByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
+  });
+
+  it('renders an empty list', () => {
+    const { container } = render(<CharacterList characters={[]} />);
+
+    expect(container.querySelectorAll('article')).toHaveLength(0);
   });
 });

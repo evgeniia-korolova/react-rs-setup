@@ -1,28 +1,15 @@
-import {
-  createMemoryHistory,
-  createRootRoute,
-  createRouter,
-  RouterProvider,
-} from '@tanstack/react-router';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { MemoryRouter } from 'react-router';
 import { NotFoundPage } from './NotFoundPage';
 
-const rootRoute = createRootRoute({
-  component: NotFoundPage,
-});
-
-const router = createRouter({
-  routeTree: rootRoute,
-  history: createMemoryHistory({
-    initialEntries: ['/'],
-  }),
-});
-
 describe('NotFoundPage', () => {
-  it('renders the 404 page with a link to the home page', async () => {
-    await router.load();
-    render(<RouterProvider router={router} />);
+  it('renders the 404 page with a link to the home page', () => {
+    render(
+      <MemoryRouter>
+        <NotFoundPage />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole('heading', { name: '404 — Page Not Found' })).toBeInTheDocument();
 

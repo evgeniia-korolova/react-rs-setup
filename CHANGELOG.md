@@ -34,3 +34,19 @@
 - **Concepts explained:** The installed generator supports `semicolons` in `tsr.config.json`; the current generated file differs from Oxfmt output only by missing semicolons.
 - **Skills used:** /debug-coach
 - **TODO:** None.
+
+## 2026-12-15 — Character list data loading
+
+- **Did:** Chose TanStack Router `loader` for character list data; implementation is not part of this decision entry.
+- **Options considered:** Load list data in the route `loader` or fetch it inside the list component. Compared how each approach connects data to URL search state, loading/caching/reloading, and component responsibilities. Read TanStack Router Data Loading, Search Params, and navigation documentation.
+- **Decision & justification:** I choose `loader` because the list depends on validated URL `page` and `search` values; `loaderDeps` makes those dependencies explicit so the router can manage loading, caching, and reloading. URL state supports shareable links and Back/Forward, and changing search resets the page through navigation.
+- **Concepts explained:** `validateSearch` validates and normalizes URL values; `loaderDeps` selects validated search values for the loader's `deps`; list presentation can remain separate from route-level fetching.
+- **TODO:** Implement `validateSearch`, `loaderDeps`, and the list loader using the existing `getCharacters` API. Decide the character detail loading strategy separately.
+
+## 2026-12-16 — Switch from TanStack Router to React Router
+
+- **Did:** Recorded the decision to replace TanStack Router with React Router. Migration is not part of this entry.
+- **Options considered:** Continue with TanStack Router, which requires handling the generated `src/routeTree.gen.ts` formatting issue, or use React Router. Considered the assignment's restriction on changing project configuration, the existing Oxfmt check, the required routing capabilities, and preserving the existing APIs, models, validators, mappers, and UI components. Read `docs/router.md` → Getting Started / API Reference.
+- **Decision & justification:** I choose React Router because the generated `routeTree.gen.ts` fails `oxfmt --check`, and formatting it separately did not fix the problem. The assignment does not allow configuration changes, so I will not change the formatter configuration or disable checks. React Router avoids generating that file, supports the required routing, and lets me keep the existing APIs, models, validators, mappers, and UI components without rewriting them.
+- **Concepts explained:** The router can change while application APIs, models, validation, mapping, and presentation components remain reusable when their responsibilities are independent of the routing library.
+- **TODO:** Migrate to React Router in a separately planned implementation step.

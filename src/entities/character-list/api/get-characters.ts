@@ -1,5 +1,5 @@
 import { mapCharacterList } from '../model/mappers/map-character-list';
-import type { CharacterList } from '../model/types/character-list';
+import type { CharactersList } from '../model/types/characters-list';
 import { isCharacterListResponseDTO } from '../model/validators/is-character-list-response-dto';
 
 const API_URL = 'https://rickandmortyapi.com/api/character';
@@ -14,7 +14,7 @@ export async function getCharacters({
   page,
   search,
   signal,
-}: GetCharactersParams): Promise<CharacterList> {
+}: GetCharactersParams): Promise<CharactersList> {
   const url = new URL(API_URL);
 
   url.searchParams.set('page', String(page));

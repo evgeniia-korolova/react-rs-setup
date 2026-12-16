@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link } from 'react-router';
 import { ErrorMessage } from '../../shared/ui/error-message/ErrorMessage';
 import styles from './NotFoundPage.module.css';
 
