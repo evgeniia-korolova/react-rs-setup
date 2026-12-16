@@ -2,9 +2,12 @@ import { useSearchParams } from 'react-router';
 import styles from './CharacterSearch.module.css';
 import { useEffect, useState } from 'react';
 
-export default function CharacterSearch() {
+type CharacterSearchInputProps = {
+  search: string;
+};
+
+function CharacterSearchInput({ search }: CharacterSearchInputProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const search = searchParams.get('search') ?? '';
   const [inputValue, setInputValue] = useState(search);
 
   useEffect(() => {
@@ -40,4 +43,11 @@ export default function CharacterSearch() {
       />
     </div>
   );
+}
+
+export default function CharacterSearch() {
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get('search') ?? '';
+
+  return <CharacterSearchInput key={search} search={search} />;
 }

@@ -1,8 +1,7 @@
 import { act, render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useLocation, useNavigate } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import CharacterSearch from './CharacterSearch';
-import { useLocation } from 'react-router';
 import { vi } from 'vitest';
 import { userEvent } from '@testing-library/user-event';
 
@@ -10,6 +9,12 @@ function LocationDisplay() {
   const location = useLocation();
 
   return <output>{location.search}</output>;
+}
+
+function HistoryControls() {
+  const navigate = useNavigate();
+
+  return <button onClick={() => navigate(-1)}>Back</button>;
 }
 
 afterEach(() => {
@@ -110,5 +115,41 @@ describe('CharacterSearch URL cleanup', () => {
     });
 
     expect(screen.getByText('?page=3&search=rick')).toBeInTheDocument();
+  });
+});
+
+describe('CharacterSearch URL synchronization', () => {
+  it('restores the input value on Back without reverting the URL', async () => {
+    vi.useFakeTimers();
+
+    render(
+      <MemoryRouter initialEntries={['/?page=1&search=rick']}>
+        <CharacterSearch />
+        <LocationDisplay />
+        <HistoryControls />
+      </MemoryRouter>,
+    );
+
+    const input = screen.getByRole('searchbox', {
+      name: 'Search characters',
+    });
+
+    fireEvent.change(input, { target: { value: 'morty' } });
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
+
+    expect(screen.getByText('?page=1&search=morty')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(screen.getByRole('searchbox', { name: 'Search characters' })).toHaveValue('rick');
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
+
+    expect(screen.getByRole('searchbox', { name: 'Search characters' })).toHaveValue('rick');
   });
 });

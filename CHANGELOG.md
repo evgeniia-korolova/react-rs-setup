@@ -65,4 +65,13 @@
 - **Options considered:** Unresolved — the alternatives considered for the pagination and search URL schema were not recorded.
 - **Decision & justification:** Unresolved (not student's call) — the implementation uses `page` and `search` query parameters, but a student-authored justification for this URL schema was not available in the journal.
 - **Concepts explained:** Query parameters represent shareable list state; changing search resets pagination so results start at the first page.
-- **TODO:** Check that the search input follows URL changes during Back/Forward navigation. Feature 4's selected-character URL behavior remains open.
+- **TODO:** Feature 4's selected-character URL behavior remains open.
+
+## 2026-12-16 — Keep search input synchronized with URL history
+
+- **Did:** Synced the search field's local value from the URL search parameter when it changes. Added a test that edits the search, navigates Back, and verifies that both the input and URL return to the previous search value without restoring a stale value.
+- **Options considered:** Keep the input value only in local state, or synchronize it when URL navigation changes the `search` parameter. Considered whether the field and displayed results continue to represent the current URL after Back/Forward navigation.
+- **Decision & justification:** I chose to synchronize the input from the URL so Back/Forward navigation restores the search value shown in the address bar.
+- **Concepts explained:** The input can remain locally editable while the URL remains the committed search state; listening for URL changes keeps the two aligned after history navigation.
+- **Skills used:** /review
+- **TODO:** None for search field synchronization. Feature 4, Feature 6, and Feature 9 remain open.
