@@ -1,0 +1,39 @@
+.character-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 24px;
+}
+
+.character-search label {
+  font-size: 20px;
+  font-weight: 600;
+  color: #444;
+}
+
+.character-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 24px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.character-search input:focus {
+  border-color: #3b9b62;
+  box-shadow: 0 0 0 3px rgb(59 155 98 / 15%);
+}
+
+.character-search input::placeholder {
+  color: #999;
+}

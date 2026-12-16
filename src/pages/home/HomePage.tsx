@@ -4,6 +4,7 @@ import type { CharactersList } from '../../entities/character-list/model/types/c
 import CharacterList from '../../widgets/character-list/CharacterList';
 import styles from './HomePage.module.css';
 import CharacterPagination from '../../widgets/character-pagination/CharacterPagination';
+import CharacterSearch from '../../widgets/character-search/CharacterSearch';
 
 type HomePageProps = {
   characterListData: CharactersList;
@@ -21,6 +22,7 @@ export const HomePage = ({ characterListData }: HomePageProps) => {
         <CharacterPagination currentPage={currentPage} totalPages={characterListData.pages} />
       </section>
       <section className={styles['home-page__details']}>
+        <CharacterSearch />
         <Outlet />
       </section>
     </div>
