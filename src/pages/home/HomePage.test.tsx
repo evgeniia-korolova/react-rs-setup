@@ -1,14 +1,11 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { HomePage } from './HomePage';
 import type { CharactersList } from '../../entities/character-list/model/types/characters-list';
+import { MemoryRouter, Route, Routes } from 'react-router';
 
-vi.mock('react-router', () => ({
-  Outlet: () => <div data-testid="details-outlet" />,
-}));
-
-const characterList = {
+const characterListData = {
   count: 1,
   pages: 1,
   next: null,
@@ -31,9 +28,33 @@ const characterList = {
 
 describe('HomePage', () => {
   it('renders the character list and details outlet', () => {
-    render(<HomePage characterListData={characterList} />);
+    render(
+      <MemoryRouter initialEntries={['/?page=1']}>
+        <Routes>
+          <Route path="/" element={<HomePage characterListData={characterListData} />}>
+            <Route index element={<div data-testid="details-outlet" />} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
     expect(screen.getByTestId('details-outlet')).toBeInTheDocument();
+  });
+});
+
+describe('HomePage pagination defaults', () => {
+  it('uses page 1 when the page query parameter is missing', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<HomePage characterListData={characterListData} />}>
+            <Route index element={<div />} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('1 of 1')).toBeInTheDocument();
   });
 });

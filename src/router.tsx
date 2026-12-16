@@ -1,4 +1,4 @@
-import { createBrowserRouter, createMemoryRouter, useLoaderData } from 'react-router';
+import { createBrowserRouter, createMemoryRouter, redirect, useLoaderData } from 'react-router';
 import AboutPage from './pages/about/AboutPage';
 import { getCharacters } from './entities/character-list/api/get-characters';
 import type { CharactersList } from './entities/character-list/model/types/characters-list';
@@ -13,6 +13,21 @@ function HomeRoute() {
   return <HomePage characterListData={characterListData} />;
 }
 
+function loadCharacterList({ request }: { request: Request }) {
+  const url = new URL(request.url);
+  const pageParam = url.searchParams.get('page');
+  const page = Number(pageParam);
+
+  if (pageParam === null || !Number.isInteger(page) || page < 1) {
+    url.searchParams.set('page', '1');
+    return redirect(`${url.pathname}?${url.searchParams.toString()}`);
+  }
+
+  const search = url.searchParams.get('search') ?? '';
+
+  return getCharacters({ page, search });
+}
+
 const routes = [
   {
     path: '/',
@@ -20,15 +35,11 @@ const routes = [
     children: [
       {
         Component: HomeRoute,
-        loader: () =>
-          getCharacters({
-            page: 1,
-            search: '',
-          }),
+        loader: loadCharacterList,
         children: [
           {
             index: true,
-            element: null,
+            Component: CharacterDetails,
           },
           {
             path: 'characters/:characterId',

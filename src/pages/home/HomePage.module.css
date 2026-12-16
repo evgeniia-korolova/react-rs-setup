@@ -9,10 +9,31 @@
   padding: 24px;
 }
 
+.home-page__list,
+.home-page__details {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+
 .home-page__list {
   min-width: 0;
 }
 
 .home-page__details {
   min-width: 0;
+}
+
+.home-page__title {
+  margin-bottom: 1.2rem;
+  color: green;
+  font-weight: 600;
+}
+
+@media (width < 900px) {
+  .home-page {
+    grid-template-columns: 1fr;
+  }
 }
