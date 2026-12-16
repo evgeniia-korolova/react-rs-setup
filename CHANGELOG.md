@@ -8,14 +8,14 @@
 - **Concepts explained:** API tests should use fixtures owned by the API/entity they represent; malformed JSON is a distinct failure path from structurally invalid parsed data.
 - **TODO:** None. I keep fixtures with their own entity to avoid cross-entity coupling, and test malformed JSON separately from valid JSON with an invalid structure because they are different error cases.
 
-## 2026-12-15 — Router choice
+## 2026-12-15 — Initial router choice (superseded)
 
-- **Did:** Selected TanStack Router with file-based routing for Task 2.
+- **Did:** Initially selected TanStack Router with file-based routing for Task 2. This choice was superseded by the React Router decision on 2026-12-16.
 - **Options considered:** TanStack Router or React Router; for TanStack Router, file-based routing or code-based routing. Compared route and search parameter typing, `validateSearch`, generated route relationships, manual route-tree typing, project setup, and compatibility with the existing formatter and linter. Read `docs/router.md` → Getting Started / API Reference and the official TanStack Router File-Based Routing and Type Safety documentation.
 - **Decision & justification:** I choose TanStack Router because end-to-end type safety helps catch route and parameter errors, and `validateSearch` lets me define rules and use validated, typed search values. I also want practical experience with its file-based routing. I will keep the existing linter and formatter configuration unchanged and verify compatibility; if issues arise, I will evaluate generator settings before reconsidering. I understand that route matching and navigation belong to the router, while application components, business logic, and validation rules remain our responsibility.
 - **Concepts explained:** File-based routing generates route relationships from route files; code-based routing defines and connects the route tree in code. Both approaches can provide typed parameters and search validation, with different setup and maintenance responsibilities.
 - **Skills used:** /explain
-- **TODO:** Verify the generated route tree with the existing formatter and linter configuration during setup.
+- **TODO:** Superseded by the React Router decision on 2026-12-16; no TanStack route tree will be used.
 
 ## 2026-12-15 — Playwright config environment import
 
@@ -26,27 +26,43 @@
 - **Skills used:** /debug-coach
 - **TODO:** Confirm the `process` diagnostic is cleared in VS Code; the file remains outside the configured projects.
 
-## 2026-12-15 — TanStack generated route tree formatting
+## 2026-12-15 — TanStack generated route tree formatting (superseded)
 
 - **Did:** Added `tsr.config.json` with `semicolons: true`; `pnpm build` regenerated `src/routeTree.gen.ts` in Oxfmt-compatible style, and `pnpm format` passed.
 - **Options considered:** Set the generator's `semicolons` option through `tsr.config.json`, or exclude the generated file with `.prettierignore`. Compared consistent formatting of generated output with excluding generated code from formatter checks. Read the TanStack File-Based Routing API Reference and Oxfmt Ignore Files documentation.
 - **Decision & justification:** I choose option 1 because it preserves one style across the project and future route changes won't recreate the formatting problem.
 - **Concepts explained:** The installed generator supports `semicolons` in `tsr.config.json`; the current generated file differs from Oxfmt output only by missing semicolons.
 - **Skills used:** /debug-coach
-- **TODO:** None.
+- **TODO:** Superseded by the React Router decision on 2026-12-16; this formatter workaround is not part of the current router setup.
 
 ## 2026-12-15 — Character list data loading
 
-- **Did:** Chose TanStack Router `loader` for character list data; implementation is not part of this decision entry.
-- **Options considered:** Load list data in the route `loader` or fetch it inside the list component. Compared how each approach connects data to URL search state, loading/caching/reloading, and component responsibilities. Read TanStack Router Data Loading, Search Params, and navigation documentation.
-- **Decision & justification:** I choose `loader` because the list depends on validated URL `page` and `search` values; `loaderDeps` makes those dependencies explicit so the router can manage loading, caching, and reloading. URL state supports shareable links and Back/Forward, and changing search resets the page through navigation.
-- **Concepts explained:** `validateSearch` validates and normalizes URL values; `loaderDeps` selects validated search values for the loader's `deps`; list presentation can remain separate from route-level fetching.
-- **TODO:** Implement `validateSearch`, `loaderDeps`, and the list loader using the existing `getCharacters` API. Decide the character detail loading strategy separately.
+- **Did:** Implemented `loadCharacterList` as a React Router route loader. It reads `page` and `search` from the URL, redirects missing or invalid page values to page 1, and calls the existing `getCharacters` API. The root layout displays the shared loader while route navigation is loading.
+- **Options considered:** Kept data fetching in the route loader rather than moving it into the page component.
+- **Decision & justification:** Use a route loader to keep data fetching separate from presentation and make route data available to the page before rendering.
+- **Concepts explained:** A route loader can read URL parameters and provide data to the matched route.
+- **TODO:** Decide and implement the character detail loading strategy as part of Feature 4.
 
 ## 2026-12-16 — Switch from TanStack Router to React Router
 
-- **Did:** Recorded the decision to replace TanStack Router with React Router. Migration is not part of this entry.
+- **Did:** Replaced TanStack Router with React Router. The application now uses React Router routes and no longer depends on the generated `src/routeTree.gen.ts`.
 - **Options considered:** Continue with TanStack Router, which requires handling the generated `src/routeTree.gen.ts` formatting issue, or use React Router. Considered the assignment's restriction on changing project configuration, the existing Oxfmt check, the required routing capabilities, and preserving the existing APIs, models, validators, mappers, and UI components. Read `docs/router.md` → Getting Started / API Reference.
 - **Decision & justification:** I choose React Router because the generated `routeTree.gen.ts` fails `oxfmt --check`, and formatting it separately did not fix the problem. The assignment does not allow configuration changes, so I will not change the formatter configuration or disable checks. React Router avoids generating that file, supports the required routing, and lets me keep the existing APIs, models, validators, mappers, and UI components without rewriting them.
 - **Concepts explained:** The router can change while application APIs, models, validation, mapping, and presentation components remain reusable when their responsibilities are independent of the routing library.
-- **TODO:** Migrate to React Router in a separately planned implementation step.
+- **TODO:** None for the router migration. Features 4, 6, and 9 remain open.
+
+## 2026-12-16 — Character API and models
+
+- **Did:** Implemented typed character and character-list models, runtime response validators, DTO-to-model mappers, and API functions for fetching the list and an individual character. Added API and model tests with fixtures, including malformed JSON coverage.
+- **Options considered:** Unresolved — the alternatives considered for the API and model structure were not recorded.
+- **Decision & justification:** Unresolved (not student's call) — implementation is present, but a student-authored decision and justification for the model/API structure were not available in the journal.
+- **Concepts explained:** External JSON is untrusted at runtime; static TypeScript types do not validate fetched data, so validators check its shape before mappers produce application models.
+- **TODO:** None for the list and character API/model foundations. Character detail UI and its route behavior remain part of Feature 4.
+
+## 2026-12-16 — URL pagination and search
+
+- **Did:** Connected list pagination and search to URL query parameters. Pagination updates `page` while preserving other query parameters; search updates `search`, resets `page` to 1, and removes the search parameter when cleared. The list loader uses these URL values for requests.
+- **Options considered:** Unresolved — the alternatives considered for the pagination and search URL schema were not recorded.
+- **Decision & justification:** Unresolved (not student's call) — the implementation uses `page` and `search` query parameters, but a student-authored justification for this URL schema was not available in the journal.
+- **Concepts explained:** Query parameters represent shareable list state; changing search resets pagination so results start at the first page.
+- **TODO:** Check that the search input follows URL changes during Back/Forward navigation. Feature 4's selected-character URL behavior remains open.
