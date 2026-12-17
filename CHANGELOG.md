@@ -98,4 +98,12 @@
 - **Options considered:** For closing details, navigate to the index route while preserving list query parameters, or use browser history. Considered returning to the correct list state when a detail link is opened directly; the route and URL approach was already chosen in the previous entry.
 - **Decision & justification:** I added a close control that returns to the index route and keeps `page` and `search`, so the list context remains represented in the URL.
 - **Concepts explained:** Closing a nested detail view is route navigation; query parameters can be carried through navigation to retain list state.
-- **TODO:** Feature 4's listed behavior is implemented. Optional: add route-level tests for the detail loading indicator and failed detail requests.
+- **TODO:** Feature 4's listed behavior is implemented. Failed detail request presentation remains an optional follow-up outside this feature's listed behavior.
+
+## 2026-12-17 — Verify detail loading state
+
+- **Did:** Refined the detail-loading predicate to check the pending pathname and added `HomePage` tests that hold a detail loader open, verify the indicator appears and clears, and confirm it stays hidden for a non-character route.
+- **Options considered:** Match any loading navigation, or show the details indicator only when the pending destination is a character route. Considered whether unrelated route transitions should display the detail loader.
+- **Decision & justification:** I limited the indicator to pending character paths so it represents detail loading and does not appear for other destinations.
+- **Concepts explained:** `useNavigation` exposes the pending destination; checking its pathname lets the page distinguish detail navigation from unrelated route transitions.
+- **TODO:** Feature 4 is complete; proceed to Feature 6.
