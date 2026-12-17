@@ -32,6 +32,13 @@
   font-weight: 600;
 }
 
+.home-page__loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
 @media (width < 900px) {
   .home-page {
     grid-template-columns: 1fr;

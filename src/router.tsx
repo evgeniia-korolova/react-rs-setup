@@ -2,10 +2,13 @@ import { createBrowserRouter, createMemoryRouter, useLoaderData } from 'react-ro
 import AboutPage from './pages/about/AboutPage';
 import type { CharactersList } from './entities/character-list/model/types/characters-list';
 import { HomePage } from './pages/home/HomePage';
-import CharacterDetails from './widgets/character-details/CharacterDetails';
 import { NotFoundPage } from './pages/not-found/NotFoundPage';
 import { RootLayout } from './widgets/root-layout/RootLayout';
 import { loadCharacterList } from './entities/character-list/loaders/loadCharacterList';
+
+import { loadCharacterDetails } from './entities/character/loaders/loadCharacterDetails';
+import { CharacterDetails } from './widgets/character-details/CharacterDetails';
+import { CharacterDetailsPlaceholder } from './widgets/CharacterDetailsPlaceholder/CharacterDetailsPlaceholder';
 
 function HomeRoute() {
   const characterListData = useLoaderData() as CharactersList;
@@ -24,11 +27,12 @@ const routes = [
         children: [
           {
             index: true,
-            Component: CharacterDetails,
+            Component: CharacterDetailsPlaceholder,
           },
           {
             path: 'characters/:characterId',
             Component: CharacterDetails,
+            loader: loadCharacterDetails,
           },
         ],
       },

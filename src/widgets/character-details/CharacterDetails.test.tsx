@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import CharacterDetails from './CharacterDetails';
+import { CharacterDetailsPlaceholder } from '../CharacterDetailsPlaceholder/CharacterDetailsPlaceholder';
 
-describe('CharacterDetails', () => {
+describe('CharacterDetailsPlaceholder', () => {
   it('renders a message when no character is selected', () => {
-    render(<CharacterDetails />);
+    render(<CharacterDetailsPlaceholder />);
 
     expect(screen.getByText('Select a character to view details')).toBeInTheDocument();
   });

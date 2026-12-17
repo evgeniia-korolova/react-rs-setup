@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { HomePage } from './HomePage';
 import type { CharactersList } from '../../entities/character-list/model/types/characters-list';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 
 const characterListData = {
   count: 1,
@@ -28,15 +28,18 @@ const characterListData = {
 
 describe('HomePage', () => {
   it('renders the character list and details outlet', () => {
-    render(
-      <MemoryRouter initialEntries={['/?page=1']}>
-        <Routes>
-          <Route path="/" element={<HomePage characterListData={characterListData} />}>
-            <Route index element={<div data-testid="details-outlet" />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>,
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: <HomePage characterListData={characterListData} />,
+          children: [{ index: true, element: <div data-testid="details-outlet" /> }],
+        },
+      ],
+      { initialEntries: ['/?page=1'] },
     );
+
+    render(<RouterProvider router={router} />);
 
     expect(screen.getByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
     expect(screen.getByTestId('details-outlet')).toBeInTheDocument();
@@ -45,15 +48,18 @@ describe('HomePage', () => {
 
 describe('HomePage pagination defaults', () => {
   it('uses page 1 when the page query parameter is missing', () => {
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <Routes>
-          <Route path="/" element={<HomePage characterListData={characterListData} />}>
-            <Route index element={<div />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>,
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: <HomePage characterListData={characterListData} />,
+          children: [{ index: true, element: <div data-testid="details-outlet" /> }],
+        },
+      ],
+      { initialEntries: ['/'] },
     );
+
+    render(<RouterProvider router={router} />);
 
     expect(screen.getByText('1 of 1')).toBeInTheDocument();
   });

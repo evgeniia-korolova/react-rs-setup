@@ -1,10 +1,11 @@
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation } from 'react-router';
 import { useSearchParams } from 'react-router';
 import type { CharactersList } from '../../entities/character-list/model/types/characters-list';
 import CharacterList from '../../widgets/character-list/CharacterList';
 import styles from './HomePage.module.css';
 import CharacterPagination from '../../widgets/character-pagination/CharacterPagination';
 import CharacterSearch from '../../widgets/character-search/CharacterSearch';
+import { Loader } from '../../shared/ui/loader/Loader';
 
 type HomePageProps = {
   characterListData: CharactersList;
@@ -13,6 +14,10 @@ type HomePageProps = {
 export const HomePage = ({ characterListData }: HomePageProps) => {
   const [searchParams] = useSearchParams();
   const currentPage = Number(searchParams.get('page') ?? 1);
+  const navigation = useNavigation();
+  const isCharacterLoading =
+    navigation.state === 'loading' &&
+    /^\/characters\/\d+$/u.test(navigation.location?.pathname ?? '');
 
   return (
     <div className={styles['home-page']}>
@@ -23,7 +28,13 @@ export const HomePage = ({ characterListData }: HomePageProps) => {
       </section>
       <section className={styles['home-page__details']}>
         <CharacterSearch />
-        <Outlet />
+        {isCharacterLoading ? (
+          <div className={styles['home-page__loader']}>
+            <Loader size="small" />
+          </div>
+        ) : (
+          <Outlet />
+        )}
       </section>
     </div>
   );

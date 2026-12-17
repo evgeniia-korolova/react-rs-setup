@@ -2,7 +2,7 @@
   width: 50px;
   aspect-ratio: 1.154;
   display: grid;
-  color: currentColor;
+  color: #3b9b62;
   background:
     linear-gradient(to bottom left, #0000 calc(50% - 1px), currentColor 0 calc(50% + 1px), #0000 0)
       right / 50% 100%,
@@ -14,8 +14,12 @@
   animation: l5 4s infinite linear;
 }
 
+.loader--large {
+  width: 200px;
+}
+
 .loader--small {
-  width: 24px;
+  width: 50px;
 }
 
 .loader::before,
@@ -29,6 +33,16 @@
 
 .loader::after {
   animation-duration: 2s;
+}
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  pointer-events: none;
 }
 
 @keyframes l5 {

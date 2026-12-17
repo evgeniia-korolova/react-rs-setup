@@ -1,9 +1,12 @@
-import { NavLink, Outlet, useNavigation } from 'react-router';
+import { NavLink, Outlet, useLocation, useNavigation } from 'react-router';
 import styles from './RootLayout.module.css';
 import { Loader } from '../../shared/ui/loader/Loader';
 
 export function RootLayout() {
   const navigation = useNavigation();
+  const location = useLocation();
+  const isListLoading =
+    navigation.state === 'loading' && navigation.location?.search !== location.search;
   return (
     <>
       <header className={styles.header}>
@@ -18,7 +21,7 @@ export function RootLayout() {
         </nav>
       </header>
       <main className={styles.main}>
-        {navigation.state === 'loading' && <Loader size="small" />}
+        {isListLoading && <Loader overlay size="large" />}
         <Outlet />
       </main>
     </>

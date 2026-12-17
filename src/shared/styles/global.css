@@ -63,3 +63,16 @@ ul {
   white-space: nowrap;
   border: 0;
 }
+
+.initial-loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.initial-loader .loader {
+  color: #3b9b62;
+}

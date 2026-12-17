@@ -22,6 +22,41 @@ function renderRootLayout(initialEntry: string) {
   return render(<RouterProvider router={router} />);
 }
 
+function createLoadingTestRouter(getResolver: (resolve: () => void) => void) {
+  let shouldBlock = false;
+
+  const router = createMemoryRouter(
+    [
+      {
+        path: '/',
+        element: <RootLayout />,
+        children: [
+          {
+            index: true,
+            loader: () => {
+              if (!shouldBlock) return null;
+
+              return new Promise<void>((resolve) => {
+                getResolver(resolve);
+              });
+            },
+            shouldRevalidate: () => true,
+            element: <div />,
+          },
+        ],
+      },
+    ],
+    { initialEntries: ['/?page=1'] },
+  );
+
+  return {
+    router,
+    blockNextNavigation: () => {
+      shouldBlock = true;
+    },
+  };
+}
+
 describe('RootLayout', () => {
   it('marks Home as active on the home page', () => {
     renderRootLayout('/');
@@ -43,41 +78,27 @@ describe('RootLayout loading state', () => {
     let resolveLoader: (() => void) | undefined;
     let navigationPromise: Promise<void> = Promise.resolve();
 
-    const router = createMemoryRouter(
-      [
-        {
-          path: '/',
-          element: <RootLayout />,
-          children: [
-            { index: true, element: <div /> },
-            {
-              path: 'about',
-              loader: () =>
-                new Promise<void>((resolve) => {
-                  resolveLoader = resolve;
-                }),
-              element: <div />,
-            },
-          ],
-        },
-      ],
-      { initialEntries: ['/'] },
-    );
+    const { router, blockNextNavigation } = createLoadingTestRouter((resolve) => {
+      resolveLoader = resolve;
+    });
 
     render(<RouterProvider router={router} />);
 
+    await screen.findByRole('navigation', { name: 'Main navigation' });
+
+    blockNextNavigation();
+
     act(() => {
-      navigationPromise = router.navigate('/about');
+      navigationPromise = router.navigate('/?page=2');
     });
 
-    expect(resolveLoader).toBeDefined();
-    expect(document.querySelector('.loader--small')).toBeInTheDocument();
+    expect(document.querySelector('.loader--large')).toBeInTheDocument();
 
     await act(async () => {
       resolveLoader?.();
       await navigationPromise;
     });
 
-    expect(document.querySelector('.loader--small')).not.toBeInTheDocument();
+    expect(document.querySelector('.loader--large')).not.toBeInTheDocument();
   });
 });

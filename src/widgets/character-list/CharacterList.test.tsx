@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { MemoryRouter } from 'react-router';
 import type { Character } from '../../entities/character/model/types/character';
 import CharacterList from './CharacterList';
 
@@ -18,7 +19,11 @@ const character = {
 
 describe('CharacterList', () => {
   it('renders character cards', () => {
-    render(<CharacterList characters={[character]} />);
+    render(
+      <MemoryRouter>
+        <CharacterList characters={[character]} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
   });

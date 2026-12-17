@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { MemoryRouter } from 'react-router';
 import { CharacterCard } from './CharacterCard';
 import type { Character } from '../../model/types/character';
 
@@ -18,7 +19,11 @@ const character = {
 
 describe('CharacterCard', () => {
   it('renders character information', () => {
-    render(<CharacterCard character={character} />);
+    render(
+      <MemoryRouter>
+        <CharacterCard character={character} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
     expect(screen.getByText('Alive')).toBeInTheDocument();
@@ -27,7 +32,11 @@ describe('CharacterCard', () => {
   });
 
   it('renders character image with accessible alt text', () => {
-    render(<CharacterCard character={character} />);
+    render(
+      <MemoryRouter>
+        <CharacterCard character={character} />
+      </MemoryRouter>,
+    );
 
     expect(screen.getByRole('img', { name: 'Rick Sanchez' })).toHaveAttribute(
       'src',

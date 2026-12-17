@@ -21,8 +21,17 @@
 }
 
 .main {
+  position: relative;
   padding: 2rem;
 }
+
+.main__loader {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  z-index: 1;
+}
+
 @media (hover: hover) {
   .nav a:hover {
     color: #3b9b62;

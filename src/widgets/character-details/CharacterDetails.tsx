@@ -1,5 +1,8 @@
-const CharacterDetails = () => {
-  return <div>Select a character to view details</div>;
-};
+import { useLoaderData } from 'react-router';
+import type { Character } from '../../entities/character/model/types/character';
 
-export default CharacterDetails;
+export const CharacterDetails = () => {
+  const character = useLoaderData<Character>();
+
+  return <div>{character.name}</div>;
+};
