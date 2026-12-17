@@ -8,10 +8,12 @@ type CharacterListProps = {
 
 export default function CharacterList({ characters }: CharacterListProps) {
   return (
-    <div className={styles['character-list']}>
+    <ul className={styles['character-list']}>
       {characters.map((character) => (
-        <CharacterCard key={character.id} character={character} />
+        <li key={character.id}>
+          <CharacterCard character={character} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
