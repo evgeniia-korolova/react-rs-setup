@@ -122,4 +122,13 @@
 - **Options considered:** Keep calling the live API and run tests sequentially; define request mocks independently in each spec; or share route interception and response fixtures through a common Playwright fixture. Considered the observed `429 Too Many Requests` responses, test stability, and avoiding repeated mock setup. Read the Playwright Network and Mock APIs documentation.
 - **Decision & justification:** I chose a shared Playwright fixture because the live API regularly returns 429 and makes E2E results unreliable; one shared interceptor can give each test stable responses without repeating route setup.
 - **Concepts explained:** Playwright can intercept browser fetch requests and fulfill them with test responses before they reach the external API; the application still runs as the built app.
-- **TODO:** Implement the shared fixture and response data for list pagination, search, and character details; verify the E2E journeys use the mocked API.
+- **TODO:** Completed in the 2026-12-17 entry below.
+
+## 2026-12-17 — Complete the E2E user journeys
+
+- **Did:** Added a shared Playwright fixture that intercepts list, search, and character-detail API requests with typed DTO responses. Covered pagination with visible page-specific characters, search with matching and excluded results, opening and closing details, 404 navigation, and app startup. Narrowed the API route pattern so avatar URLs pass through.
+- **Options considered:** Keep hitting the live API, configure mocks independently in each spec, or share API interception and response data through a Playwright fixture. Read `docs/README.md` → E2E scope & structure and the Playwright Network / Mock APIs documentation.
+- **Decision & justification:** I chose the shared fixture because the live API regularly returns 429 and the shared setup provides stable responses without repeating mock configuration.
+- **Concepts explained:** The E2E tests run against the built app while Playwright intercepts its browser API requests; typed DTO fixtures keep mocked responses aligned with the API validation layer.
+- **Skills used:** /review
+- **TODO:** Feature 9 is complete. `pnpm.cmd e2e` passed: 5 tests.
