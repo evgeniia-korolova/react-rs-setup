@@ -83,3 +83,11 @@
 - **Decision & justification:** I decided to separate the routes: the index route represents the no-selection state, and the character route uses its own loader for the selected character. Each route then owns its state; the list stays in the parent `HomePage`, and there is no need for `Outlet context` or `useRouteLoaderData` here.
 - **Concepts explained:** `useLoaderData` reads data for the route with the loader; `Outlet` renders the matched child route inside its parent, preserving the parent's list layout.
 - **TODO:** Implement the route split and the index placeholder. Feature 4 remains in progress until its required detail behavior is implemented and tested.
+
+## 2026-12-17 — Route character details through a dedicated loader
+
+- **Did:** Added a `characters/:characterId` child route with its own loader, kept the list in the parent `HomePage`, and made the index route render the no-selection placeholder. Character links preserve the current query string; loading indicators cover list navigation and detail navigation.
+- **Options considered:** Separate index and detail route components; use a shared component reading another route's loader data; or pass data through `Outlet` context. Considered route ownership, URL-selected detail state, and keeping the existing list mounted. Read `docs/router.md` → Navigation and Outlet / Hooks and React Router loader references.
+- **Decision & justification:** I chose the separate index and detail routes so the index represents no selection and each route owns its loader data; the parent keeps the list visible while a selected character loads.
+- **Concepts explained:** Route loaders can validate URL params and supply data to their matched route; nested routes render through the parent's `Outlet`, preserving the shared list layout.
+- **TODO:** Finish the visible detail card and close control, add component/route coverage for loaded and failed detail states, and review the detail loading/error presentation. Feature 4 remains in progress.
