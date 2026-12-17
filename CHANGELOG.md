@@ -90,4 +90,12 @@
 - **Options considered:** Separate index and detail route components; use a shared component reading another route's loader data; or pass data through `Outlet` context. Considered route ownership, URL-selected detail state, and keeping the existing list mounted. Read `docs/router.md` → Navigation and Outlet / Hooks and React Router loader references.
 - **Decision & justification:** I chose the separate index and detail routes so the index represents no selection and each route owns its loader data; the parent keeps the list visible while a selected character loads.
 - **Concepts explained:** Route loaders can validate URL params and supply data to their matched route; nested routes render through the parent's `Outlet`, preserving the shared list layout.
-- **TODO:** Finish the visible detail card and close control, add component/route coverage for loaded and failed detail states, and review the detail loading/error presentation. Feature 4 remains in progress.
+- **TODO:** Completed in the 2026-12-17 entry below; additional loading-state assertions remain useful coverage.
+
+## 2026-12-17 — Complete master-detail behavior
+
+- **Did:** Added character information to the detail card and an accessible close button that navigates to the index route while preserving the page and search query. Added component tests for character fields, status indicators, and closing the detail route; kept the placeholder test with its component.
+- **Options considered:** For closing details, navigate to the index route while preserving list query parameters, or use browser history. Considered returning to the correct list state when a detail link is opened directly; the route and URL approach was already chosen in the previous entry.
+- **Decision & justification:** I added a close control that returns to the index route and keeps `page` and `search`, so the list context remains represented in the URL.
+- **Concepts explained:** Closing a nested detail view is route navigation; query parameters can be carried through navigation to retain list state.
+- **TODO:** Feature 4's listed behavior is implemented. Optional: add route-level tests for the detail loading indicator and failed detail requests.
