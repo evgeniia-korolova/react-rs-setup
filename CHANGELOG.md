@@ -115,3 +115,11 @@
 - **Decision & justification:** I used a section because `RootLayout` already provides the page's main landmark; nesting another `main` would create invalid landmark structure.
 - **Concepts explained:** A shared layout can own the document's `main` landmark, while individual routes render their content inside it.
 - **TODO:** Feature 6 is complete.
+
+## 2026-12-17 — Use a shared Playwright fixture for API mocks
+
+- **Did:** Recorded the E2E network strategy: a shared Playwright fixture will intercept Rick and Morty API requests and provide deterministic responses to the browser tests.
+- **Options considered:** Keep calling the live API and run tests sequentially; define request mocks independently in each spec; or share route interception and response fixtures through a common Playwright fixture. Considered the observed `429 Too Many Requests` responses, test stability, and avoiding repeated mock setup. Read the Playwright Network and Mock APIs documentation.
+- **Decision & justification:** I chose a shared Playwright fixture because the live API regularly returns 429 and makes E2E results unreliable; one shared interceptor can give each test stable responses without repeating route setup.
+- **Concepts explained:** Playwright can intercept browser fetch requests and fulfill them with test responses before they reach the external API; the application still runs as the built app.
+- **TODO:** Implement the shared fixture and response data for list pagination, search, and character details; verify the E2E journeys use the mocked API.
