@@ -16,7 +16,7 @@
   text-decoration: none;
 }
 
-.active {
+.nav a.active {
   color: #3b9b62;
 }
 
