@@ -1,5 +1,5 @@
 import { createBrowserRouter, createMemoryRouter, useLoaderData } from 'react-router';
-import AboutPage from './pages/about/AboutPage';
+import { AboutPage } from './pages/about/AboutPage';
 import type { CharactersList } from './entities/character-list/model/types/characters-list';
 import { HomePage } from './pages/home/HomePage';
 import { NotFoundPage } from './pages/not-found/NotFoundPage';
