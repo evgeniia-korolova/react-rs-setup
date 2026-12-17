@@ -107,3 +107,11 @@
 - **Decision & justification:** I limited the indicator to pending character paths so it represents detail loading and does not appear for other destinations.
 - **Concepts explained:** `useNavigation` exposes the pending destination; checking its pathname lets the page distinguish detail navigation from unrelated route transitions.
 - **TODO:** Feature 4 is complete; proceed to Feature 6.
+
+## 2026-12-17 — Add the About page
+
+- **Did:** Added author information, an avatar with alternative text, and a link to the RS School React course. Connected the page to the About route and navigation, and added tests for its content and link. Changed the page wrapper from `main` to `section` so it does not nest the main landmark already provided by `RootLayout`.
+- **Options considered:** Use a `main` element for the page wrapper, or a content section within the shared layout's existing `main`. Considered the document landmark structure and the About page content.
+- **Decision & justification:** I used a section because `RootLayout` already provides the page's main landmark; nesting another `main` would create invalid landmark structure.
+- **Concepts explained:** A shared layout can own the document's `main` landmark, while individual routes render their content inside it.
+- **TODO:** Feature 6 is complete.
