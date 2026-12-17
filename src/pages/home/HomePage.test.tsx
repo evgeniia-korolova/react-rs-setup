@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { HomePage } from './HomePage';
@@ -25,6 +25,29 @@ const characterListData = {
     },
   ],
 } satisfies CharactersList;
+
+function createLoadingRouter(path: string, setResolver: (resolve: () => void) => void) {
+  return createMemoryRouter(
+    [
+      {
+        path: '/',
+        element: <HomePage characterListData={characterListData} />,
+        children: [
+          { index: true, element: <div data-testid="details-outlet" /> },
+          {
+            path,
+            loader: () =>
+              new Promise<void>((resolve) => {
+                setResolver(resolve);
+              }),
+            element: <div data-testid="loaded-route" />,
+          },
+        ],
+      },
+    ],
+    { initialEntries: ['/?page=1'] },
+  );
+}
 
 describe('HomePage', () => {
   it('renders the character list and details outlet', () => {
@@ -62,5 +85,56 @@ describe('HomePage pagination defaults', () => {
     render(<RouterProvider router={router} />);
 
     expect(screen.getByText('1 of 1')).toBeInTheDocument();
+  });
+});
+
+describe('HomePage loading state', () => {
+  it('renders the loader while character details are loading', async () => {
+    let resolveLoader: (() => void) | undefined;
+    let navigationPromise: Promise<void> = Promise.resolve();
+
+    const router = createLoadingRouter('characters/:characterId', (resolve) => {
+      resolveLoader = resolve;
+    });
+
+    render(<RouterProvider router={router} />);
+
+    act(() => {
+      navigationPromise = router.navigate('/characters/1?page=1');
+    });
+
+    expect(document.querySelector('.loader--small')).toBeInTheDocument();
+
+    await act(async () => {
+      resolveLoader?.();
+      await navigationPromise;
+    });
+
+    expect(await screen.findByTestId('loaded-route')).toBeInTheDocument();
+    expect(document.querySelector('.loader--small')).not.toBeInTheDocument();
+  });
+
+  it('does not render the loader when navigating to a non-character route', async () => {
+    let resolveLoader: (() => void) | undefined;
+    let navigationPromise: Promise<void> = Promise.resolve();
+
+    const router = createLoadingRouter('about', (resolve) => {
+      resolveLoader = resolve;
+    });
+
+    render(<RouterProvider router={router} />);
+
+    act(() => {
+      navigationPromise = router.navigate('/about');
+    });
+
+    expect(document.querySelector('.loader--small')).not.toBeInTheDocument();
+
+    await act(async () => {
+      resolveLoader?.();
+      await navigationPromise;
+    });
+
+    expect(await screen.findByTestId('loaded-route')).toBeInTheDocument();
   });
 });

@@ -15,9 +15,11 @@ export const HomePage = ({ characterListData }: HomePageProps) => {
   const [searchParams] = useSearchParams();
   const currentPage = Number(searchParams.get('page') ?? 1);
   const navigation = useNavigation();
+
   const isCharacterLoading =
     navigation.state === 'loading' &&
-    /^\/characters\/\d+$/u.test(navigation.location?.pathname ?? '');
+    navigation.location?.pathname !== undefined &&
+    /^\/characters\/\d+$/u.test(navigation.location.pathname);
 
   return (
     <div className={styles['home-page']}>
