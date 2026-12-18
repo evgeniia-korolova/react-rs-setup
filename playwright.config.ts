@@ -13,6 +13,7 @@
  * ===================== /AI-COACH-RULES =====================
  */
 import { defineConfig, devices } from '@playwright/test';
+import { env } from 'node:process';
 
 const PORT = 4173;
 
@@ -20,8 +21,8 @@ const PORT = 4173;
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  forbidOnly: !!env.CI,
+  retries: env.CI ? 2 : 0,
   reporter: 'html',
   use: {
     baseURL: `http://localhost:${PORT}`,

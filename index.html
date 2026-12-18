@@ -18,6 +18,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Character Catalog — RS React Task 2</title>
+    <script>
+      (function (location) {
+        const appBase = '/react-rs-setup/routing/';
+
+        if (
+          location.pathname.startsWith(appBase) &&
+          location.pathname.length > appBase.length &&
+          location.search[1] !== '/'
+        ) {
+          const pathSegmentsToKeep = 2;
+
+          location.replace(
+            location.protocol +
+              '//' +
+              location.hostname +
+              (location.port ? ':' + location.port : '') +
+              location.pathname
+                .split('/')
+                .slice(0, 1 + pathSegmentsToKeep)
+                .join('/') +
+              '/?/' +
+              location.pathname
+                .slice(1)
+                .split('/')
+                .slice(pathSegmentsToKeep)
+                .join('/')
+                .replace(/&/g, '~and~') +
+              (location.search ? '&' + location.search.slice(1).replace(/&/g, '~and~') : '') +
+              location.hash,
+          );
+        }
+      })(window.location);
+    </script>
+
+    <script>
+      (function (location) {
+        if (location.search[1] === '/') {
+          const decoded = location.search
+            .slice(1)
+            .split('&')
+            .map((part) => part.replace(/~and~/g, '&'))
+            .join('?');
+
+          window.history.replaceState(
+            null,
+            '',
+            location.pathname.slice(0, -1) + decoded + location.hash,
+          );
+        }
+      })(window.location);
+    </script>
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico" />
   </head>
   <body>
     <div id="root"></div>

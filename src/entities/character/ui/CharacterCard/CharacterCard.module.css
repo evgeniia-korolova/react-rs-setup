@@ -1,0 +1,45 @@
+.character-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.character-card__image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.character-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.character-card__name {
+  transition: color 0.2s ease;
+}
+
+.character-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .character-card:hover {
+    box-shadow: 0 4px 14px rgb(0 0 0 / 16%);
+  }
+
+  .character-card:hover .character-card__name {
+    color: #4caf50;
+  }
+}
