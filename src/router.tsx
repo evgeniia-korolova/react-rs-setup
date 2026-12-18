@@ -48,7 +48,10 @@ const routes = [
   },
 ];
 
-export const createAppRouter = () => createBrowserRouter(routes);
+export const createAppRouter = () =>
+  createBrowserRouter(routes, {
+    basename: import.meta.env.DEV ? '/' : '/react-rs-setup/routing',
+  });
 
 export const createTestRouter = () =>
   createMemoryRouter(routes, {

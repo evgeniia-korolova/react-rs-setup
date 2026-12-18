@@ -8,7 +8,7 @@ export function loadCharacterList({ request }: { request: Request }) {
 
   if (pageParam === null || !Number.isInteger(page) || page < 1) {
     url.searchParams.set('page', '1');
-    return redirect(`${url.pathname}?${url.searchParams.toString()}`);
+    return redirect(`?${url.searchParams.toString()}`);
   }
 
   const search = url.searchParams.get('search') ?? '';
