@@ -3,7 +3,7 @@ export function AboutPage() {
   return (
     <section className={styles['about-page']}>
       <div className={styles['about-page__avatar']}>
-        <img src="/avatar.png" alt="Evgeniia Korolova" />
+        <img src={`${import.meta.env.BASE_URL}avatar.png`} alt="Evgeniia Korolova" />
       </div>
 
       <section className={styles['about-page__content']}>
