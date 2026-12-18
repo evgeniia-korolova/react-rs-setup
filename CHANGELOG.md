@@ -140,3 +140,12 @@
 - **Decision & justification:** I chose a route error boundary to centralize errors from data loading and route work without duplicating handling in pages and components. A 404 offers a way home, a 429 explains rate limiting and offers retry or Home, and other failures use a generic message to avoid exposing technical details. I left retry available immediately because my observed recovery time is not a guarantee from the API.
 - **Concepts explained:** Route error boundaries can handle errors thrown by route loaders; throwing a `Response` preserves its HTTP status so the boundary can select the matching UI.
 - **TODO:** None. The student reports lint, formatting, tests, and 100% coverage pass.
+
+## 2026-12-18 — Final Task 2 review
+
+- **Did:** Completed the final review against the Routing Task 2 requirements. The main features, unit/component tests, and E2E journeys are implemented; the student confirmed lint, formatting, tests, 100% coverage, build-time base path, and the GitHub Pages `404.html` fallback are verified. The project is ready to proceed with creating a Pull Request.
+- **Options considered:** Reviewed the functional requirements, technical constraints, test coverage, E2E flows, and deployment behavior against `docs/TASK.md`.
+- **Decision & justification:** The student confirmed the deployment path and fallback are handled by the school's build setup and verified on the deployed app. Based on the completed review and those checks, the main assignment features are complete and work can proceed to PR creation.
+- **Concepts explained:** GitHub Pages project deployments need asset and router paths to match the deployed base path; direct nested-route requests need the host's SPA fallback to serve the app entry page.
+- **Skills used:** /review
+- **TODO:** Create the Pull Request targeting `routing` and include the live deployment link in its description.
