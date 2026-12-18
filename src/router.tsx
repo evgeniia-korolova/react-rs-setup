@@ -9,6 +9,7 @@ import { loadCharacterList } from './entities/character-list/loaders/loadCharact
 import { loadCharacterDetails } from './entities/character/loaders/loadCharacterDetails';
 import { CharacterDetails } from './widgets/character-details/CharacterDetails';
 import { CharacterDetailsPlaceholder } from './widgets/CharacterDetailsPlaceholder/CharacterDetailsPlaceholder';
+import { RouteErrorPage } from './pages/error-page/ui/RouteErrorPage';
 
 function HomeRoute() {
   const characterListData = useLoaderData() as CharactersList;
@@ -20,6 +21,7 @@ const routes = [
   {
     path: '/',
     Component: RootLayout,
+    ErrorBoundary: RouteErrorPage,
     children: [
       {
         Component: HomeRoute,

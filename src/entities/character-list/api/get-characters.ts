@@ -26,7 +26,9 @@ export async function getCharacters({
   const response = await fetch(url, { signal });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch characters: ${response.status}`);
+    throw new Response(`Failed to fetch characters: ${response.status}`, {
+      status: response.status,
+    });
   }
 
   const data: unknown = await response.json();

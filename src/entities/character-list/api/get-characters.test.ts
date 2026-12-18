@@ -17,7 +17,10 @@ describe('getCharacters', () => {
   it('fetches and maps characters', async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify(validResponse)));
 
-    const result = await getCharacters({ page: 2, search: ' Morty ' });
+    const result = await getCharacters({
+      page: 2,
+      search: ' Morty ',
+    });
 
     expect(result.characters[0].name).toBe('Morty Smith');
     expect(result.count).toBe(826);
@@ -35,9 +38,9 @@ describe('getCharacters', () => {
   it('throws an error when the response is not ok', async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 500 }));
 
-    await expect(getCharacters({ page: 1, search: '' })).rejects.toThrow(
-      'Failed to fetch characters: 500',
-    );
+    await expect(getCharacters({ page: 1, search: '' })).rejects.toMatchObject({
+      status: 500,
+    });
   });
 });
 
@@ -65,9 +68,13 @@ describe('getCharacters errors', () => {
 
     fetchMock.mockRejectedValue(abortError);
 
-    await expect(getCharacters({ page: 1, search: '', signal: controller.signal })).rejects.toBe(
-      abortError,
-    );
+    await expect(
+      getCharacters({
+        page: 1,
+        search: '',
+        signal: controller.signal,
+      }),
+    ).rejects.toBe(abortError);
 
     expect(fetchMock).toHaveBeenCalledWith(expect.any(URL), {
       signal: controller.signal,

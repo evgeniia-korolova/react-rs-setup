@@ -25,12 +25,6 @@ describe('getCharacter', () => {
     });
   });
 
-  it('throws an error when the response is not ok', async () => {
-    fetchMock.mockResolvedValue(new Response(null, { status: 404 }));
-
-    await expect(getCharacter({ id: 999 })).rejects.toThrow('Failed to fetch character: 404');
-  });
-
   it('throws an error when the response has invalid data', async () => {
     fetchMock.mockResolvedValue(new Response(JSON.stringify({ invalid: true })));
 
@@ -53,5 +47,23 @@ describe('getCharacter', () => {
     fetchMock.mockResolvedValue(new Response('not valid JSON'));
 
     await expect(getCharacter({ id: 2 })).rejects.toThrow();
+  });
+});
+
+describe('HTTP errors', () => {
+  it('preserves the 404 response status', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 404 }));
+
+    await expect(getCharacter({ id: 999 })).rejects.toMatchObject({
+      status: 404,
+    });
+  });
+
+  it('preserves the 429 response status', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 429 }));
+
+    await expect(getCharacter({ id: 999 })).rejects.toMatchObject({
+      status: 429,
+    });
   });
 });

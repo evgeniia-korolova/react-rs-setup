@@ -13,7 +13,9 @@ export async function getCharacter({ id, signal }: GetCharacterParams): Promise<
   const response = await fetch(`${API_URL}/${id}`, { signal });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch character: ${response.status}`);
+    throw new Response('Character not found', {
+      status: response.status,
+    });
   }
 
   const data: unknown = await response.json();
