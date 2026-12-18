@@ -132,3 +132,11 @@
 - **Concepts explained:** The E2E tests run against the built app while Playwright intercepts its browser API requests; typed DTO fixtures keep mocked responses aligned with the API validation layer.
 - **Skills used:** /review
 - **TODO:** Feature 9 is complete. `pnpm.cmd e2e` passed: 5 tests.
+
+## 2026-12-18 — Handle route and API errors by status
+
+- **Did:** Added a route error boundary with distinct 404 and 429 messages, a generic fallback for other errors, retry controls, and a Home link for rate-limit errors. Updated character list and detail API functions to preserve HTTP response statuses for the router. The deployed SPA fallback is already committed and working.
+- **Options considered:** Handle failures separately in pages/components or centrally in a route error boundary; show status-specific messages or one generic message. Considered the user action appropriate for each status and the uncertainty of recovery time for a third-party API.
+- **Decision & justification:** I chose a route error boundary to centralize errors from data loading and route work without duplicating handling in pages and components. A 404 offers a way home, a 429 explains rate limiting and offers retry or Home, and other failures use a generic message to avoid exposing technical details. I left retry available immediately because my observed recovery time is not a guarantee from the API.
+- **Concepts explained:** Route error boundaries can handle errors thrown by route loaders; throwing a `Response` preserves its HTTP status so the boundary can select the matching UI.
+- **TODO:** None. The student reports lint, formatting, tests, and 100% coverage pass.
