@@ -50,7 +50,7 @@ const routes = [
 
 export const createAppRouter = () =>
   createBrowserRouter(routes, {
-    basename: import.meta.env.DEV ? '/' : '/react-rs-setup/routing',
+    basename: import.meta.env.BASE_URL,
   });
 
 export const createTestRouter = () =>
