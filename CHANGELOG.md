@@ -31,3 +31,19 @@
 - **Decision & justification:** Use `status` plus `error` — this explicitly represents loading stages and reduces the chance of contradictory state combinations compared with independent `isLoading` and `error` values.
 - **Concepts explained:** A finite status field models mutually exclusive request stages; the error message is meaningful when the status is `error`.
 - **TODO:** Decide where the catalog request is initiated before implementing the store.
+
+## 2026-12-23 — Catalog loading approach revised
+
+- **Did:** Revised the earlier catalog-state plan. The student prefers loading catalog data in the route loader and using Zustand for the cart; no implementation yet.
+- **Options considered:** `useEffect` in CatalogPage, a Zustand action, or a route loader. Considered when loading starts, ownership of loading/error state, retry and revalidation behavior, access across components, and route error handling. Reading: `docs/router.md` and `docs/state-management.md`.
+- **Decision & justification:** Prefer the route loader because reloading and revalidation are integrated with routing, data loads before the route displays, and errors can be sent to `errorElement`. The catalog has no additional actions, so a separate catalog store does not seem necessary.
+- **Concepts explained:** The task requires the product list to render and the cart to live in the global store; the route loader can supply catalog data while Zustand owns cart state.
+- **TODO:** Review route-loader behavior and decide how route data will be selected/consumed before implementation. The earlier catalog `status`/`error` store shape is superseded by this choice.
+
+## 2026-12-23 — Consume catalog data from the route loader
+
+- **Did:** Chose `useLoaderData()` for reading catalog data in the route component in React Router Data Mode. No implementation yet.
+- **Options considered:** Read loader data with the route's `useLoaderData()` hook; other request/state approaches were considered in the previous catalog-loading entry. Reading: `docs/router.md`.
+- **Decision & justification:** Use `useLoaderData()` because it is the Data Mode mechanism for passing loader results to the route component.
+- **Concepts explained:** In Data Mode, a route loader supplies data to its route component, which reads it with `useLoaderData()`.
+- **TODO:** Decide the cart item shape and derived values before implementing the Zustand store.
