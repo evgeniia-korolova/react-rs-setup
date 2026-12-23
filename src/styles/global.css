@@ -2,8 +2,8 @@
   color-scheme: light;
 
   /* Backgrounds */
-  --color-page-bg: #f3f0e8;
-  --color-surface: #ffffff;
+  --color-page-bg: #f9f9f9;
+  --color-surface: #d9e9ff;
   --color-surface-hover: #f8f7f3;
 
   /* Text */
@@ -11,14 +11,14 @@
   --color-text-muted: #777b73;
 
   /* Accent */
-  --color-accent: #71836b;
+  --color-accent: #0c27d6;
   --color-accent-hover: #5f7159;
 
   /* Borders */
   --color-border: #e3e0d8;
 
   /* Status */
-  --color-danger: #b8755b;
+  --color-danger: #f90c0c;
 }
 
 [data-theme='dark'] {
