@@ -47,3 +47,11 @@
 - **Decision & justification:** Use `useLoaderData()` because it is the Data Mode mechanism for passing loader results to the route component.
 - **Concepts explained:** In Data Mode, a route loader supplies data to its route component, which reads it with `useLoaderData()`.
 - **TODO:** Decide the cart item shape and derived values before implementing the Zustand store.
+
+## 2026-12-24 — Cart item shape
+
+- **Did:** Chose to store only `productId` and `quantity` for each cart item. No implementation recorded in this entry.
+- **Options considered:** Store product ID and quantity, or keep a copy of product data with quantity. Considered data freshness, product updates, and how product details are restored. Reading: `docs/state-management.md` — Zustand path.
+- **Decision & justification:** Store `productId` and `quantity`; product IDs are unlikely to change, while prices, images, and other product details may change. On cart restoration, retrieve the remaining product data from the API.
+- **Concepts explained:** Cart identity and quantity can be stored separately from product presentation data; restoring a cart then depends on loading current product data.
+- **TODO:** Decide whether cart totals and item count are stored or derived before implementing those selectors.
