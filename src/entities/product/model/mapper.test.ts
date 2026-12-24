@@ -15,6 +15,8 @@ const productDTO: ProductDTO = {
   },
 };
 
+const FALLBACK_IMAGE = '/images/product-placeholder.png';
+
 describe('mapProductDTO', () => {
   it('maps all product fields correctly', () => {
     const result = mapProductDTO(productDTO);
@@ -45,5 +47,17 @@ describe('mapProductDTO', () => {
 
     expect(result.rating).toEqual(productDTO.rating);
     expect(result.rating).not.toBe(productDTO.rating);
+  });
+
+  it('uses a fallback image when image URL is empty', () => {
+    const result = mapProductDTO({ ...productDTO, image: '' });
+
+    expect(result.imageUrl).toBe(FALLBACK_IMAGE);
+  });
+
+  it('uses a fallback image when image URL contains only whitespace', () => {
+    const result = mapProductDTO({ ...productDTO, image: '   ' });
+
+    expect(result.imageUrl).toBe(FALLBACK_IMAGE);
   });
 });
