@@ -1,0 +1,75 @@
+.item {
+  display: flex;
+  gap: 2rem;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.image {
+  width: 64px;
+  height: 80px;
+  flex-shrink: 0;
+  object-fit: contain;
+  padding: 4px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.details {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.topRow,
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.productTitle {
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+.price,
+.quantity,
+.subtotal {
+  margin-top: 4px;
+  font-size: 1.25rem;
+}
+
+.subtotal {
+  font-weight: 600;
+  align-self: flex-end;
+}
+
+.quantity button:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.quantity button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.removeButton {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-danger);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .removeButton:hover {
+    background: var(--color-surface-hover);
+  }
+}

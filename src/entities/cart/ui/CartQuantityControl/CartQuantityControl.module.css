@@ -1,0 +1,50 @@
+.control {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 100%;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+  }
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.input {
+  width: 48px;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: var(--color-page-bg);
+  color: var(--color-text);
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.input:focus-visible {
+  background: var(--color-surface-hover);
+}

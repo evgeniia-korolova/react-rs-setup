@@ -1,5 +1,6 @@
 .header {
   background-color: var(--color-surface);
+  position: relative;
 }
 
 .container {
