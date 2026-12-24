@@ -133,3 +133,34 @@ describe('clearCart', () => {
     expect(useCartStore.getState().items).toEqual([]);
   });
 });
+
+describe('localStorage persistance', () => {
+  it('persists cart items to localStorage', () => {
+    const product = createProduct(1);
+
+    useCartStore.getState().addItem(product);
+
+    const savedCart = localStorage.getItem('mini-shop-cart');
+
+    expect(savedCart).not.toBeNull();
+    expect(JSON.parse(savedCart!).state.items).toEqual([{ product, quantity: 1 }]);
+  });
+
+  it('rehydrates cart items from localStorage', () => {
+    const product = createProduct(1);
+
+    localStorage.setItem(
+      'mini-shop-cart',
+      JSON.stringify({
+        state: {
+          items: [{ product, quantity: 2 }],
+        },
+        version: 0,
+      }),
+    );
+
+    useCartStore.persist.rehydrate();
+
+    expect(useCartStore.getState().items).toEqual([{ product, quantity: 2 }]);
+  });
+});

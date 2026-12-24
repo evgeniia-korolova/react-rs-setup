@@ -1,3 +1,4 @@
+import { useCartStore } from '../../cart/model/cart.store';
 import type { Product } from './../../product/model/product';
 import styles from './ProductCard.module.css';
 
@@ -6,6 +7,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const addItem = useCartStore((state) => state.addItem);
   return (
     <article className={styles.card}>
       <div className={styles.imageWrapper}>
@@ -22,7 +24,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <p className={styles.price}>${product.price.toFixed(2)}</p>
 
-      <button className={styles.button} type="button">
+      <button className={styles.button} type="button" onClick={() => addItem(product)}>
         Add to cart
       </button>
     </article>
