@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 import styles from './Header.module.css';
 import { CartWidget } from '../cart/CartWidget/CartWidget';
+import { ThemeToggle } from '../../features/theme-toggle/ThemeToggle';
 
 export default function Header() {
   return (
@@ -21,9 +22,7 @@ export default function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <button className={styles.iconButton} type="button" aria-label="Toggle theme">
-            ☾
-          </button>
+          <ThemeToggle />
 
           <CartWidget />
         </div>

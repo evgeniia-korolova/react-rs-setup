@@ -17,7 +17,7 @@
   --color-accent-hover: #5f7159;
 
   /* Borders */
-  --color-border: #e3e0d8;
+  --color-border: #122ba7;
 
   /* Status */
   --color-danger: #f90c0c;
@@ -29,6 +29,7 @@
   --color-page-bg: #081426;
   --color-surface: #10233d;
   --color-surface-hover: #193453;
+  --color-cart: #041e3f;
 
   --color-text: #dcebff;
   --color-text-muted: #9cb9df;
@@ -36,7 +37,7 @@
   --color-accent: #7cabf8;
   --color-accent-hover: #433cf7;
 
-  --color-border: #294361;
+  --color-border: #5387c2;
   --color-danger: #e69a91;
 }
 

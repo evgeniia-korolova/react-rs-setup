@@ -3,12 +3,15 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import Header from './Header';
 import styles from './Header.module.css';
+import { ThemeProvider } from '../../providers/theme/ThemeProvider';
 
 function renderHeader(initialEntry = '/') {
   return render(
-    <MemoryRouter initialEntries={[initialEntry]}>
-      <Header />
-    </MemoryRouter>,
+    <ThemeProvider>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <Header />
+      </MemoryRouter>
+    </ThemeProvider>,
   );
 }
 
@@ -23,7 +26,7 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
 
-    expect(screen.getByRole('button', { name: /toggle theme/iu })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument();
 
     expect(screen.getByRole('button', { name: /open shopping cart/iu })).toBeInTheDocument();
   });

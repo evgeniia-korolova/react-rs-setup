@@ -79,3 +79,11 @@
 - **Decision & justification:** Use the described Context structure for Feature 5. The detailed context-versus-store rationale for Feature 6 is deferred until after Feature 5 is implemented.
 - **Concepts explained:** The provider owns and shares theme state; the hook gives consuming components a consistent access point; CSS variables define the visual styles.
 - **TODO:** Implement Feature 5 in small steps. Revisit and record the Feature 6 rationale after implementation.
+
+## 2026-12-25 — Feature 5 review and theme persistence
+
+- **Did:** Reviewed the theme provider, context, hook, toggle, app integration, CSS variables, and related tests. No review findings. The student stores the selected theme in localStorage.
+- **Options considered:** Keep theme only in React state for the current session, or persist it in localStorage. Considered whether the preference should survive reloads. Reading: `docs/context-api.md` — Understanding Context API.
+- **Decision & justification:** Persist the theme in localStorage for better UX.
+- **Concepts explained:** The provider wraps the router; the theme attribute is applied in an effect; CSS variables respond to the attribute; localStorage initializes and persists the selected theme.
+- **TODO:** Feature 6 rationale is deferred until after Feature 5. Reported lint, format, and 100% coverage were not rerun during this review.
