@@ -87,3 +87,14 @@
 - **Decision & justification:** Persist the theme in localStorage for better UX.
 - **Concepts explained:** The provider wraps the router; the theme attribute is applied in an effect; CSS variables respond to the attribute; localStorage initializes and persists the selected theme.
 - **TODO:** Feature 6 rationale is deferred until after Feature 5. Reported lint, format, and 100% coverage were not rerun during this review.
+
+## 2026-12-25 - Feature 6 — Why Context for theme and Zustand for cart
+
+- **Theme — React Context API:** The theme is a small, global UI preference with a simple state model: `light` or `dark`. It needs to be accessible throughout the application, but it does not require complex updates, derived state. Context provides a straightforward way to share this state. When the Provider value changes, components consuming this Context receive the updated value and re-render.
+- **Cart — Zustand:** The cart is shared application data with several operations, including adding and removing products and updating quantities. Different components need different parts of the cart state. Zustand selectors allow components to subscribe only to the data they use, avoiding re-renders when unrelated state changes do not affect their selected values. Zustand also provides middleware such as persist, which simplifies storing cart data in localStorage.
+- **Why not use one solution for both?** Both Context and Zustand can manage shared state. However, using Context for the theme keeps a simple UI concern lightweight, while Zustand provides convenient tools for the cart's more involved state management and subscriptions.
+- **Conclusion:** The choice is based on the complexity and access patterns of each type of state, rather than treating one solution as universally better.
+
+## 2026-12-25 — Note
+
+- `CHANGELOG.md` was edited directly by the student to add the Feature 6 rationale.
