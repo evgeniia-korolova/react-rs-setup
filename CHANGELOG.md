@@ -55,3 +55,19 @@
 - **Decision & justification:** Store `productId` and `quantity`; product IDs are unlikely to change, while prices, images, and other product details may change. On cart restoration, retrieve the remaining product data from the API.
 - **Concepts explained:** Cart identity and quantity can be stored separately from product presentation data; restoring a cart then depends on loading current product data.
 - **TODO:** Decide whether cart totals and item count are stored or derived before implementing those selectors.
+
+## 2026-12-25 — Derived cart summary
+
+- **Did:** Chose to compute cart item count and total with Zustand selectors (`selectCartItemCount` and `selectCartTotal`) instead of storing the total in the store. The decision is provisional and may be revisited during implementation.
+- **Options considered:** Store summary values alongside cart items, or derive them from the current cart using selectors. Considered duplicated state and the updates needed to keep items and totals consistent. Reading: `docs/state-management.md` — Zustand path.
+- **Decision & justification:** Use computed selector values because the total is determined by cart contents; storing it separately would require keeping `items` and `total` synchronized across add, remove, quantity change, and clear operations.
+- **Concepts explained:** Selectors can expose derived values without storing duplicate state.
+- **TODO:** Clarify whether item count means total units (sum of quantities) or distinct cart lines before implementing the count selector. Revisit this decision if implementation reveals a need.
+
+## 2026-12-25 — Cart item count meaning
+
+- **Did:** Clarified that `selectCartItemCount` counts all product units in the cart by summing each item's quantity. Each item's quantity is stored separately and will be persisted in localStorage.
+- **Options considered:** Count total units across cart lines, or count distinct cart lines. Considered what the cart badge should communicate. No additional reading was needed.
+- **Decision & justification:** Count all units in the cart; quantity for each individual product remains its own cart item value and is persisted in localStorage.
+- **Concepts explained:** The aggregate cart count and an individual product quantity are different values.
+- **TODO:** Decide the cart persistence approach and implement the selectors after the remaining store decisions.

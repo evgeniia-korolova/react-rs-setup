@@ -3,12 +3,14 @@ import { CartPanel } from '../CartPanel/CartPanel';
 import styles from './CartWidget.module.css';
 import { useCartStore } from '../../../entities/cart/model/cart.store';
 import { CartIcon } from '../../../shared/ui/CartIcon/CartIcon';
+import { selectCartItemCount } from '../../../entities/cart/model/cart.selectors';
 
 export function CartWidget() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const items = useCartStore((state) => state.items);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
+  const itemCount = useCartStore((state) => selectCartItemCount(state.items));
 
   return (
     <div className={styles.cart}>
@@ -21,6 +23,7 @@ export function CartWidget() {
       >
         <CartIcon />
       </button>
+      {itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}
 
       {isCartOpen && (
         <CartPanel

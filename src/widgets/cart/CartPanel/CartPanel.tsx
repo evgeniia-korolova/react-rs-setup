@@ -1,5 +1,6 @@
 import type { CartItem } from '../../../entities/cart/model/cart-item';
 import { CartItemRow } from '../../../entities/cart/ui/CartItemRow';
+import { CartTotal } from '../CartTotal/CartTotal';
 import styles from './CartPanel.module.css';
 
 interface CartPanelProps {
@@ -38,6 +39,7 @@ export function CartPanel({ items, onClose, onUpdateQuantity, onRemove }: CartPa
           ))}
         </ul>
       )}
+      {items.length > 0 && <CartTotal />}
     </section>
   );
 }
