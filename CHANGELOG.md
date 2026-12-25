@@ -71,3 +71,11 @@
 - **Decision & justification:** Count all units in the cart; quantity for each individual product remains its own cart item value and is persisted in localStorage.
 - **Concepts explained:** The aggregate cart count and an individual product quantity are different values.
 - **TODO:** Decide the cart persistence approach and implement the selectors after the remaining store decisions.
+
+## 2026-12-25 — Theme context structure
+
+- **Did:** Chose an app-wide `ThemeProvider`; `ThemeContext` exposes `theme` and `toggleTheme`; `useTheme` gives components access; `ThemeToggle` sits in the Header; existing global CSS variables provide the visual theme styles. No implementation recorded in this entry.
+- **Options considered:** Use React Context for theme state or keep theme elsewhere. Considered the responsibilities of the provider, context value, consuming hook, toggle control, and existing CSS variables. Reading: `docs/context-api.md` — Understanding Context API.
+- **Decision & justification:** Use the described Context structure for Feature 5. The detailed context-versus-store rationale for Feature 6 is deferred until after Feature 5 is implemented.
+- **Concepts explained:** The provider owns and shares theme state; the hook gives consuming components a consistent access point; CSS variables define the visual styles.
+- **TODO:** Implement Feature 5 in small steps. Revisit and record the Feature 6 rationale after implementation.
