@@ -81,3 +81,29 @@
     background-color: var(--color-accent-hover);
   }
 }
+
+.detailsLink {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.detailsLink:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .detailsLink:hover {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+}

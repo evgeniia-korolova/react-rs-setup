@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useCartStore } from '../../cart/model/cart.store';
 import type { Product } from './../../product/model/product';
 import styles from './ProductCard.module.css';
@@ -27,6 +28,9 @@ export default function ProductCard({ product }: ProductCardProps) {
       <button className={styles.button} type="button" onClick={() => addItem(product)}>
         Add to cart
       </button>
+      <Link to={`/products/${product.id}`} className={styles.detailsLink}>
+        Details
+      </Link>
     </article>
   );
 }
