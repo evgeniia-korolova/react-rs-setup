@@ -32,10 +32,7 @@ const routes = [
   },
 ] satisfies RouteObject[];
 
-export const createAppRouter = () =>
-  createBrowserRouter(routes, {
-    basename: import.meta.env.BASE_URL,
-  });
+export const createAppRouter = () => createBrowserRouter(routes);
 
 export const router = createAppRouter();
 

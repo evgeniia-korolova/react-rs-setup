@@ -18,29 +18,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mini-shop — RS React Task 3</title>
-    <script>
-      const appBase = '/react-rs-setup/state-management/';
-
-      if (window.location.search.startsWith('?/')) {
-        const [route, ...queryParts] = window.location.search.slice(2).split('&');
-        const query = queryParts.join('&').replace(/~and~/g, '&');
-
-        window.history.replaceState(
-          null,
-          '',
-          `${appBase}${route}${query ? `?${query}` : ''}${window.location.hash}`,
-        );
-      } else {
-        const { pathname, search, hash, origin } = window.location;
-
-        if (pathname.startsWith(appBase) && pathname !== appBase) {
-          const route = pathname.slice(appBase.length);
-          const query = search ? `&${search.slice(1).replace(/&/g, '~and~')}` : '';
-
-          window.location.replace(`${origin}${appBase}?/${route}${query}${hash}`);
-        }
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -166,3 +166,11 @@
 - **Decision & justification:** Move the reference into a separate declaration file; this keeps the TypeScript global types available while lint and formatting stay clean.
 - **Concepts explained:** A triple-slash type reference loads declarations without adding a runtime import.
 - **TODO:** None.
+
+## 2026-12-27 - Netlify SPA routing fallback
+
+- **Did:** Removed the GitHub Pages path workaround and router basename, added `public/_redirects`, and confirmed Vite copied it to `dist/_redirects`.
+- **Options considered:** Rely on a host-provided 404 page or configure an SPA rewrite. Considered the school's Task 2-only `404.html` support and browser refresh behavior for client-side routes. Reading: Netlify redirects/rewrites docs and Vite public directory docs.
+- **Decision & justification:** Use Netlify because the school-provided `404.html` setup was for the previous task; Netlify's SPA rewrite can serve the app entry point on direct route requests.
+- **Concepts explained:** Netlify's `_redirects` file is placed in the publish directory; Vite copies files from `public` into `dist` during build.
+- **TODO:** Deploy to Netlify and verify a direct product-route reload.
