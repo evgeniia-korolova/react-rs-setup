@@ -98,3 +98,11 @@
 ## 2026-12-25 — Note
 
 - `CHANGELOG.md` was edited directly by the student to add the Feature 6 rationale.
+
+## 2026-12-27 — Temporary route for checking the error boundary
+
+- **Did:** The student removed the temporary `/test-error` route after using it to view `RouteErrorPage`.
+- **Options considered:** Keep a permanent route that deliberately throws a 500 response, or remove it after visual verification. Considered whether a demonstration route is useful to future readers and whether it belongs in the app's normal route list. Routing is a supporting review topic for this task.
+- **Decision & justification:** Remove the route; anyone who needs to inspect the error page can work out how to trigger an error.
+- **Concepts explained:** A child route loader error is handled by the nearest configured route error boundary.
+- **TODO:** None.
