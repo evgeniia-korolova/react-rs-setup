@@ -113,4 +113,21 @@
 - **Options considered:** Fetch the full product list and find the route ID, or request one product by ID. Considered request scope and the API's available endpoints. Read the existing product API and model files.
 - **Decision & justification:** Add a request for one product because FakeStore API supports an endpoint for an individual product.
 - **Concepts explained:** A route loader receives matched route params and can use them to load data before rendering the route component.
+- **Skills used:** /review
 - **TODO:** Implement and review the single-product API function and details loader; decide how a missing product should be represented.
+
+## 2026-12-27 — Catalog navigation and page heading
+
+- **Did:** Decided to remove the Catalog navigation item in a separate commit; implementation is pending.
+- **Options considered:** Keep both the visible Catalog page heading and navigation link, visually hide the page heading, or remove the navigation link. Considered the logo link, the details page's Back to catalog link, and whether the page title should remain visible.
+- **Decision & justification:** Remove the Catalog navigation item because the logo already links home and the details page has a Back to catalog link.
+- **Concepts explained:** A page heading and a navigation link serve different semantic roles even when their text matches.
+- **TODO:** Implement the navigation change in a separate commit; check which anchor styles remain useful after the change.
+
+## 2026-12-27 — Type catalog loader data
+
+- **Did:** Chose to derive the catalog loader data type from `loadProducts`; implementation is pending.
+- **Options considered:** Keep `useLoaderData() as Product[]`, or use `useLoaderData<typeof loadProducts>()`. Considered whether the component type stays connected to the loader's return type if that return type changes. Reading: `docs/router.md` and the existing typed loader usage in `ProductDetailsPage`.
+- **Decision & justification:** Use `useLoaderData<typeof loadProducts>()` because it is more reliable and consistent with the product details page. A `Product[]` assertion tells TypeScript to assume the type without checking its connection to the loader, so it could hide a mismatch later.
+- **Concepts explained:** A type assertion does not validate the asserted type against the actual loader return type; deriving the hook type from the loader keeps that relationship explicit.
+- **TODO:** Apply and review the catalog typing change.

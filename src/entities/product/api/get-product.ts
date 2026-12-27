@@ -8,7 +8,9 @@ export async function getProduct(id: number): Promise<Product> {
   const response = await fetch(`${PRODUCT_URL}/${id}`);
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch product: ${response.status}`);
+    throw new Response(`Failed to fetch product: ${response.status}`, {
+      status: response.status,
+    });
   }
 
   const data: unknown = await response.json();

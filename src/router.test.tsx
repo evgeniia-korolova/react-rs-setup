@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createTestRouter } from './router';
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { App } from './App';
 
 const mockProducts = [
@@ -50,6 +50,13 @@ describe('Router navigation', () => {
     expect(await screen.findByRole('heading', { name: 'Product details' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to catalog/iu }));
+
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/');
+      expect(router.state.navigation.state).toBe('idle');
+    });
+
+    expect(await screen.findByText('Test product')).toBeInTheDocument();
 
     expect(await screen.findByText('Test product')).toBeInTheDocument();
   });
