@@ -135,9 +135,33 @@
 
 ## 2026-12-27 - Add Zustand DevTools
 
-- **Did:** Added the Zustand `devtools` middleware around the persisted cart store, named cart actions, extracted the typed state creator into a constant, and installed `@redux-devtools/extension`.
+- **Did:** Added the Zustand `devtools` middleware around the persisted cart store, named cart actions, extracted the typed state creator into a constant, installed `@redux-devtools/extension`, and used `undefined` for the `addItem` replace argument.
 - **Options considered:** Define the state creator inline inside nested middleware calls, or extract a typed `StateCreator` constant and compose it in `create`. Considered wrapper readability and the types needed to pass action names to `set`. Reading: `docs/state-management.md` -> Zustand TypeScript Guide; official Zustand DevTools and Advanced TypeScript guides.
 - **Decision & justification:** Extract the state creator because nesting middleware wrappers was awkward and the parentheses kept shifting; wrap it in `create` afterward. Pass `undefined` for `replace` because Zustand can apply its default behavior, which merges these partial object updates.
 - **Concepts explained:** `devtools` adds an action-name argument to `set`; `StateCreator` middleware mutator types describe the wrapped creator.
 - **Skills used:** /review
+- **TODO:** None.
+
+## 2026-12-27 - Resolve the DevTools type import lint conflict
+
+- **Did:** Moved the Redux DevTools type reference into `src/redux-devtools.d.ts` using a triple-slash type reference and removed the empty type import from `cart.store.ts`.
+- **Options considered:** Keep the official empty type-only import and add a narrow lint exception, move the type reference into a declaration file, or use a non-empty type import if a genuinely used type fits. Considered lint cleanliness, preserving the global declarations, and avoiding runtime code. Reading: the official Zustand DevTools and Advanced TypeScript guides.
+- **Decision & justification:** Move the reference into a separate declaration file; this keeps the TypeScript global types available while lint and formatting stay clean.
+- **Concepts explained:** A triple-slash type reference loads declarations without adding a runtime import.
+- **TODO:** None.
+
+## 2026-12-27 - E2E product data source
+
+- **Did:** Chose to stub the product API with deterministic test data in Playwright; implementation is pending.
+- **Options considered:** Let E2E tests call the real FakeStore API, or intercept the request and return a test response with Playwright `page.route`. Considered dependency on the external service and repeatability. Reading: `docs/TASK.md` Feature 9 and `docs/README.md` -> Playwright Mock APIs.
+- **Decision & justification:** Prefer test data because it avoids depending on the stability of a third-party service.
+- **Concepts explained:** A network stub controls API responses so an E2E journey can run against predictable data while still exercising the app in the browser.
+- **TODO:** Add Playwright route interception and choose the fixtures needed for the required journeys.
+
+## 2026-12-27 - Resolve the DevTools type import lint conflict
+
+- **Did:** Moved the Redux DevTools type reference into `src/redux-devtools.d.ts` using a triple-slash type reference and removed the empty type import from `cart.store.ts`.
+- **Options considered:** Keep the official empty type-only import and add a narrow lint exception, move the type reference into a declaration file, or use a non-empty type import if a genuinely used type fits. Considered lint cleanliness, preserving the global declarations, and avoiding runtime code. Reading: the official Zustand DevTools and Advanced TypeScript guides.
+- **Decision & justification:** Move the reference into a separate declaration file; this keeps the TypeScript global types available while lint and formatting stay clean.
+- **Concepts explained:** A triple-slash type reference loads declarations without adding a runtime import.
 - **TODO:** None.

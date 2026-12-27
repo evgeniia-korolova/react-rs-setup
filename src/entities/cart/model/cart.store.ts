@@ -2,7 +2,6 @@ import { create, type StateCreator } from 'zustand';
 import type { Product } from '../../product/model/product';
 import type { CartItem } from './cart-item';
 import { devtools, persist } from 'zustand/middleware';
-import type {} from '@redux-devtools/extension';
 
 interface CartState {
   items: CartItem[];
@@ -22,7 +21,6 @@ const store: StateCreator<
     set(
       (state) => {
         const existingItem = state.items.find((item) => item.product.id === product.id);
-
         if (existingItem) {
           return {
             items: state.items.map((item) =>
@@ -35,7 +33,7 @@ const store: StateCreator<
           items: [...state.items, { product, quantity: 1 }],
         };
       },
-      false,
+      undefined,
       'cart/addItem',
     );
   },
