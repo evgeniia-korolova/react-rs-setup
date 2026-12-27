@@ -109,12 +109,12 @@
 
 ## 2026-12-27 — Product details data loading
 
-- **Did:** Decided to load one product for the details route; implementation is pending.
+- **Did:** Added a single-product API request and details route loader; ProductDetailsPage uses loader data and the existing cart action.
 - **Options considered:** Fetch the full product list and find the route ID, or request one product by ID. Considered request scope and the API's available endpoints. Read the existing product API and model files.
 - **Decision & justification:** Add a request for one product because FakeStore API supports an endpoint for an individual product.
 - **Concepts explained:** A route loader receives matched route params and can use them to load data before rendering the route component.
 - **Skills used:** /review
-- **TODO:** Implement and review the single-product API function and details loader; decide how a missing product should be represented.
+- **TODO:** None.
 
 ## 2026-12-27 — Catalog navigation and page heading
 
@@ -127,8 +127,17 @@
 
 ## 2026-12-27 — Type catalog loader data
 
-- **Did:** Chose to derive the catalog loader data type from `loadProducts`; implementation is pending.
+- **Did:** Typed catalog loader data with `useLoaderData<typeof loadProducts>()`.
 - **Options considered:** Keep `useLoaderData() as Product[]`, or use `useLoaderData<typeof loadProducts>()`. Considered whether the component type stays connected to the loader's return type if that return type changes. Reading: `docs/router.md` and the existing typed loader usage in `ProductDetailsPage`.
 - **Decision & justification:** Use `useLoaderData<typeof loadProducts>()` because it is more reliable and consistent with the product details page. A `Product[]` assertion tells TypeScript to assume the type without checking its connection to the loader, so it could hide a mismatch later.
 - **Concepts explained:** A type assertion does not validate the asserted type against the actual loader return type; deriving the hook type from the loader keeps that relationship explicit.
-- **TODO:** Apply and review the catalog typing change.
+- **TODO:** None.
+
+## 2026-12-27 - Add Zustand DevTools
+
+- **Did:** Added the Zustand `devtools` middleware around the persisted cart store, named cart actions, extracted the typed state creator into a constant, and installed `@redux-devtools/extension`.
+- **Options considered:** Define the state creator inline inside nested middleware calls, or extract a typed `StateCreator` constant and compose it in `create`. Considered wrapper readability and the types needed to pass action names to `set`. Reading: `docs/state-management.md` -> Zustand TypeScript Guide; official Zustand DevTools and Advanced TypeScript guides.
+- **Decision & justification:** Extract the state creator because nesting middleware wrappers was awkward and the parentheses kept shifting; wrap it in `create` afterward. Pass `undefined` for `replace` because Zustand can apply its default behavior, which merges these partial object updates.
+- **Concepts explained:** `devtools` adds an action-name argument to `set`; `StateCreator` middleware mutator types describe the wrapped creator.
+- **Skills used:** /review
+- **TODO:** None.
