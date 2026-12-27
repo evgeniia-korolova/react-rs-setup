@@ -152,11 +152,12 @@
 
 ## 2026-12-27 - E2E product data source
 
-- **Did:** Chose to stub the product API with deterministic test data in Playwright; implementation is pending.
+- **Did:** Extracted deterministic FakeStore fixtures and a shared list-request stub used by all five E2E tests; the navigation scenario also stubs the individual product request. The Playwright report shows 5 expected, 0 unexpected, 0 flaky, and 0 skipped tests.
 - **Options considered:** Let E2E tests call the real FakeStore API, or intercept the request and return a test response with Playwright `page.route`. Considered dependency on the external service and repeatability. Reading: `docs/TASK.md` Feature 9 and `docs/README.md` -> Playwright Mock APIs.
 - **Decision & justification:** Prefer test data because it avoids depending on the stability of a third-party service.
 - **Concepts explained:** A network stub controls API responses so an E2E journey can run against predictable data while still exercising the app in the browser.
-- **TODO:** Add Playwright route interception and choose the fixtures needed for the required journeys.
+- **Skills used:** /e2e-review
+- **TODO:** None. The student report shows 5/5 passing tests. After the placeholder change, the assistant full run and one-worker smoke run still stalled before producing a fresh report, so they did not independently confirm the pass.
 
 ## 2026-12-27 - Resolve the DevTools type import lint conflict
 
