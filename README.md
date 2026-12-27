@@ -59,6 +59,7 @@ pnpm build       # type-check + production build
 ```
 
 > First E2E run: `pnpm exec playwright install chromium` downloads the browser once.
+> **Windows users:** If a `pnpm` command does not work in PowerShell, try using `pnpm.cmd` instead (e.g. `pnpm.cmd test`).
 
 ## What's already set up
 
