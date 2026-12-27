@@ -1,21 +1,21 @@
-import { NavLink } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 import styles from './Header.module.css';
 import { CartWidget } from '../cart/CartWidget/CartWidget';
 import { ThemeToggle } from '../../features/theme-toggle/ThemeToggle';
 
 export default function Header() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === '/';
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <NavLink to="/" className={styles.logo}>
-          MINI SHOP
-        </NavLink>
-
-        <nav className={styles.navigation} aria-label="Main navigation">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? styles.active : '')}>
-            Catalog
+        {isHomePage ? (
+          <span className={styles.logo}>MINI SHOP</span>
+        ) : (
+          <NavLink to="/" className={styles.logo}>
+            MINI SHOP
           </NavLink>
-        </nav>
+        )}
 
         <div className={styles.actions}>
           <ThemeToggle />

@@ -118,11 +118,12 @@
 
 ## 2026-12-27 — Catalog navigation and page heading
 
-- **Did:** Decided to remove the Catalog navigation item in a separate commit; implementation is pending.
+- **Did:** Removed the Catalog navigation item; render the logo as text on the home page and as a home link on other pages. Removed obsolete anchor-wide styles and aligned the Header and App tests with the new markup.
 - **Options considered:** Keep both the visible Catalog page heading and navigation link, visually hide the page heading, or remove the navigation link. Considered the logo link, the details page's Back to catalog link, and whether the page title should remain visible.
-- **Decision & justification:** Remove the Catalog navigation item because the logo already links home and the details page has a Back to catalog link.
+- **Decision & justification:** Remove the Catalog navigation item because the details page already has a Back to catalog link. Render the logo as text on the home page so it does not suggest a same-page navigation action, while keeping it as a link home from other pages.
 - **Concepts explained:** A page heading and a navigation link serve different semantic roles even when their text matches.
-- **TODO:** Implement the navigation change in a separate commit; check which anchor styles remain useful after the change.
+- **Skills used:** /review
+- **TODO:** None.
 
 ## 2026-12-27 — Type catalog loader data
 

@@ -35,10 +35,6 @@ describe('App', () => {
   it('renders the application layout and catalog page', async () => {
     render(<App />);
 
-    expect(
-      await screen.findByRole('navigation', { name: /main navigation/iu }),
-    ).toBeInTheDocument();
-
     expect(await screen.findByRole('heading', { name: /catalog/iu })).toBeInTheDocument();
 
     expect(await screen.findByText('Test product')).toBeInTheDocument();

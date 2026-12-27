@@ -14,26 +14,16 @@
 }
 
 .logo {
-  color: var(--color-text);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.06em;
+  color: var(--color-accent);
 }
 
-.navigation,
 .actions {
   display: flex;
   align-items: center;
   gap: 24px;
-}
-
-a {
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.active {
-  color: var(--color-accent);
 }
 
 .iconButton {
@@ -50,10 +40,4 @@ a {
 .iconButton svg {
   width: 20px;
   height: 20px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    text-decoration: underline;
-  }
 }

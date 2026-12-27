@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import Header from './Header';
-import styles from './Header.module.css';
 import { ThemeProvider } from '../../providers/theme/ThemeProvider';
 
 function renderHeader(initialEntry = '/') {
@@ -16,23 +15,26 @@ function renderHeader(initialEntry = '/') {
 }
 
 describe('Header', () => {
-  it('renders the logo, navigation and action buttons', () => {
+  it('renders the logo and action buttons', () => {
     renderHeader();
 
-    expect(screen.getByRole('link', { name: /mini shop/iu })).toHaveAttribute('href', '/');
-
-    expect(screen.getByRole('navigation', { name: /main navigation/iu })).toBeInTheDocument();
-
-    expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
+    expect(screen.getByText(/mini shop/iu)).toBeInTheDocument();
 
     expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument();
 
     expect(screen.getByRole('button', { name: /open shopping cart/iu })).toBeInTheDocument();
   });
 
-  it('marks Catalog as active on the home page', () => {
+  it('renders the logo as text on the home page', () => {
     renderHeader('/');
 
-    expect(screen.getByRole('link', { name: /catalog/iu })).toHaveClass(styles.active);
+    expect(screen.getByText(/mini shop/iu).tagName).toBe('SPAN');
+    expect(screen.queryByRole('link', { name: /mini shop/iu })).not.toBeInTheDocument();
+  });
+
+  it('renders the logo as a link on the product page', () => {
+    renderHeader('/products/1');
+
+    expect(screen.getByRole('link', { name: /mini shop/iu })).toHaveAttribute('href', '/');
   });
 });
