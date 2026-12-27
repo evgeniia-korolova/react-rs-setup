@@ -18,30 +18,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mini-shop — RS React Task 3</title>
-    <script>
-      const appBase = '/react-rs-setup/state-management/';
-
-      if (window.location.search.startsWith('?/')) {
-        const [route, ...queryParts] = window.location.search.slice(2).split('&');
-        const query = queryParts.join('&').replace(/~and~/g, '&');
-
-        window.history.replaceState(
-          null,
-          '',
-          `${appBase}${route}${query ? `?${query}` : ''}${window.location.hash}`,
-        );
-      } else {
-        const { pathname, search, hash, origin } = window.location;
-
-        if (pathname.startsWith(appBase) && pathname !== appBase) {
-          const route = pathname.slice(appBase.length);
-          const query = search ? `&${search.slice(1).replace(/&/g, '~and~')}` : '';
-
-          window.location.replace(`${origin}${appBase}?/${route}${query}${hash}`);
-        }
-      }
-    </script>
-    <script type="module" crossorigin src="/react-rs-setup/state-management/assets/index-Coc_oqvT.js"></script>
+    <script type="module" crossorigin src="/react-rs-setup/state-management/assets/index-lyxfJwuz.js"></script>
     <link rel="stylesheet" crossorigin href="/react-rs-setup/state-management/assets/index-D4Jbn2vV.css">
   </head>
   <body>
