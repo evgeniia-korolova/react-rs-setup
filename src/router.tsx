@@ -1,11 +1,11 @@
 import { createBrowserRouter, createMemoryRouter } from 'react-router';
 import RootLayout from './layouts/RootLayout';
-import AboutPage from './pages/AboutPage/AboutPage';
 import CatalogPage from './pages/CatalogPage/CatalogPage';
 import { NotFoundPage } from './pages/not-found/NotFoundPage';
 import RouteErrorPage from './pages/RouteErrorPage/RouteErrorPage';
 import type { RouteObject } from 'react-router';
 import { loadProducts } from './entities/product/model/load-products';
+import ProductDetailsPage from './pages/ProductDetailsPage/ProductDetailsPage';
 
 const routes = [
   {
@@ -19,8 +19,8 @@ const routes = [
         Component: CatalogPage,
       },
       {
-        path: 'about',
-        Component: AboutPage,
+        path: 'products/:productId',
+        Component: ProductDetailsPage,
       },
     ],
   },
@@ -37,7 +37,7 @@ export const createAppRouter = () =>
 
 export const router = createAppRouter();
 
-export const createTestRouter = () =>
+export const createTestRouter = (initialEntries: string[] = ['/']) =>
   createMemoryRouter(routes, {
-    initialEntries: ['/'],
+    initialEntries,
   });

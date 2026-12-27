@@ -15,15 +15,10 @@ export default function Header() {
           <NavLink to="/" end className={({ isActive }) => (isActive ? styles.active : '')}>
             Catalog
           </NavLink>
-
-          <NavLink to="/about" className={({ isActive }) => (isActive ? styles.active : '')}>
-            About
-          </NavLink>
         </nav>
 
         <div className={styles.actions}>
           <ThemeToggle />
-
           <CartWidget />
         </div>
       </div>

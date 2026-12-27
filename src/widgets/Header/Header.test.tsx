@@ -24,7 +24,6 @@ describe('Header', () => {
     expect(screen.getByRole('navigation', { name: /main navigation/iu })).toBeInTheDocument();
 
     expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
 
     expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument();
 
@@ -35,11 +34,5 @@ describe('Header', () => {
     renderHeader('/');
 
     expect(screen.getByRole('link', { name: /catalog/iu })).toHaveClass(styles.active);
-  });
-
-  it('marks About as active on the About page', () => {
-    renderHeader('/about');
-
-    expect(screen.getByRole('link', { name: /about/iu })).toHaveClass(styles.active);
   });
 });
