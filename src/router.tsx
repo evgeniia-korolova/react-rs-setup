@@ -6,6 +6,7 @@ import RouteErrorPage from './pages/RouteErrorPage/RouteErrorPage';
 import type { RouteObject } from 'react-router';
 import { loadProducts } from './entities/product/model/load-products';
 import ProductDetailsPage from './pages/ProductDetailsPage/ProductDetailsPage';
+import { loadProduct } from './entities/product/model/load-product';
 
 const routes = [
   {
@@ -20,6 +21,7 @@ const routes = [
       },
       {
         path: 'products/:productId',
+        loader: loadProduct,
         Component: ProductDetailsPage,
       },
     ],

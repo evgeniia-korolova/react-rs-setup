@@ -106,3 +106,11 @@
 - **Decision & justification:** Remove the route; anyone who needs to inspect the error page can work out how to trigger an error.
 - **Concepts explained:** A child route loader error is handled by the nearest configured route error boundary.
 - **TODO:** None.
+
+## 2026-12-27 — Product details data loading
+
+- **Did:** Decided to load one product for the details route; implementation is pending.
+- **Options considered:** Fetch the full product list and find the route ID, or request one product by ID. Considered request scope and the API's available endpoints. Read the existing product API and model files.
+- **Decision & justification:** Add a request for one product because FakeStore API supports an endpoint for an individual product.
+- **Concepts explained:** A route loader receives matched route params and can use them to load data before rendering the route component.
+- **TODO:** Implement and review the single-product API function and details loader; decide how a missing product should be represented.

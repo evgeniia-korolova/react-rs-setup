@@ -19,22 +19,24 @@ const mockProducts = [
   },
 ];
 
-describe('Router navigation', () => {
-  beforeEach(() => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
+beforeEach(() => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockImplementation((url: string) =>
+      Promise.resolve({
         ok: true,
         status: 200,
-        json: vi.fn().mockResolvedValue(mockProducts),
+        json: () => Promise.resolve(url.endsWith('/1') ? mockProducts[0] : mockProducts),
       }),
-    );
-  });
+    ),
+  );
+});
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
+describe('Router navigation', () => {
   it('navigates from catalog to product details and back', async () => {
     const user = userEvent.setup();
     const router = createTestRouter();
