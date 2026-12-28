@@ -5,6 +5,7 @@ import { useCartStore } from '../../../entities/cart/model/cart.store';
 import { CartIcon } from '../../../shared/ui/CartIcon/CartIcon';
 import { selectCartItemCount, selectCartTotal } from '../../../entities/cart/model/cart.selectors';
 import { useLocation } from 'react-router';
+import { useEscapeKey } from '../../../shared/lib/useEscapeKey/useEscapeKey';
 
 export function CartWidget() {
   const { pathname } = useLocation();
@@ -19,6 +20,8 @@ function CartWidgetContent() {
   const removeItem = useCartStore((state) => state.removeItem);
   const itemCount = useCartStore((state) => selectCartItemCount(state.items));
   const cartTotal = useCartStore((state) => selectCartTotal(state.items));
+
+  useEscapeKey(isCartOpen, () => setIsCartOpen(false));
 
   return (
     <div className={styles.cart}>

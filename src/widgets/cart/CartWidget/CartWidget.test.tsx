@@ -38,7 +38,7 @@ describe('CartWidget', () => {
       'false',
     );
 
-    screen.getByLabelText('Shopping cart', { selector: 'section' });
+    expect(screen.getByLabelText('Shopping cart', { selector: 'section' })).not.toBeVisible();
   });
 
   it('opens cart panel when cart button is clicked', async () => {
@@ -74,6 +74,7 @@ describe('CartWidget', () => {
     renderCartWidget();
 
     expect(screen.getByText('2', { selector: `.${styles.itemCount}` })).toBeInTheDocument();
+    expect(screen.getByText('50.00 $')).toBeInTheDocument();
   });
 });
 
@@ -104,5 +105,18 @@ describe('CartWidget state on navigation', () => {
     expect(screen.getByLabelText('Shopping cart', { selector: 'section' })).not.toBeVisible();
 
     expect(useCartStore.getState().items).toHaveLength(1);
+  });
+});
+
+describe('CartWidget keyboard interactions', () => {
+  it('closes cart panel when Escape is pressed', async () => {
+    const user = userEvent.setup();
+
+    renderCartWidget();
+
+    await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
+    await user.keyboard('{Escape}');
+
+    expect(screen.getByLabelText('Shopping cart', { selector: 'section' })).not.toBeVisible();
   });
 });
