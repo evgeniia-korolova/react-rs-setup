@@ -5,6 +5,7 @@ import { useCartStore } from '../../../entities/cart/model/cart.store';
 import { CartWidget } from './CartWidget';
 import type { Product } from '../../../entities/product/model/product';
 import { Link, MemoryRouter } from 'react-router';
+import styles from './CartWidget.module.css';
 
 const product: Product = {
   id: 1,
@@ -72,7 +73,7 @@ describe('CartWidget', () => {
 
     renderCartWidget();
 
-    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(screen.getByText('2', { selector: `.${styles.itemCount}` })).toBeInTheDocument();
   });
 });
 

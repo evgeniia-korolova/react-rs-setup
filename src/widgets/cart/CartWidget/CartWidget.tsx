@@ -3,7 +3,7 @@ import { CartPanel } from '../CartPanel/CartPanel';
 import styles from './CartWidget.module.css';
 import { useCartStore } from '../../../entities/cart/model/cart.store';
 import { CartIcon } from '../../../shared/ui/CartIcon/CartIcon';
-import { selectCartItemCount } from '../../../entities/cart/model/cart.selectors';
+import { selectCartItemCount, selectCartTotal } from '../../../entities/cart/model/cart.selectors';
 import { useLocation } from 'react-router';
 
 export function CartWidget() {
@@ -18,6 +18,7 @@ function CartWidgetContent() {
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const itemCount = useCartStore((state) => selectCartItemCount(state.items));
+  const cartTotal = useCartStore((state) => selectCartTotal(state.items));
 
   return (
     <div className={styles.cart}>
@@ -29,7 +30,13 @@ function CartWidgetContent() {
         onClick={() => setIsCartOpen((isOpen) => !isOpen)}
       >
         <CartIcon />
-        <span>{itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}</span>
+        {itemCount > 0 && (
+          <span className={styles.badge}>
+            <span className={styles.itemCount}>{itemCount}</span>
+            <span aria-hidden="true">:</span>
+            <span className={styles.total}>{cartTotal.toFixed(2)} $</span>
+          </span>
+        )}
       </button>
 
       <CartPanel
