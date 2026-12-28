@@ -1,14 +1,14 @@
 .iconButton {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 50%;
   background-color: var(--color-surface);
   color: var(--color-text);
-  font-size: 24px;
+  font-size: 32px;
   line-height: 1;
   cursor: pointer;
   transition:

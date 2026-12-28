@@ -22,8 +22,8 @@ export function CartWidget() {
         onClick={() => setIsCartOpen((isOpen) => !isOpen)}
       >
         <CartIcon />
+        <span>{itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}</span>
       </button>
-      {itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}
 
       {isCartOpen && (
         <CartPanel
