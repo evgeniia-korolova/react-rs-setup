@@ -32,14 +32,13 @@ function CartWidgetContent() {
         <span>{itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}</span>
       </button>
 
-      {isCartOpen && (
-        <CartPanel
-          items={items}
-          onClose={() => setIsCartOpen(false)}
-          onUpdateQuantity={updateQuantity}
-          onRemove={removeItem}
-        />
-      )}
+      <CartPanel
+        isOpen={isCartOpen}
+        items={items}
+        onClose={() => setIsCartOpen(false)}
+        onUpdateQuantity={updateQuantity}
+        onRemove={removeItem}
+      />
     </div>
   );
 }

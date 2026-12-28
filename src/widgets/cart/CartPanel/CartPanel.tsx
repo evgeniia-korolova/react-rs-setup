@@ -5,14 +5,18 @@ import styles from './CartPanel.module.css';
 
 interface CartPanelProps {
   items: CartItem[];
+  isOpen: boolean;
   onClose: () => void;
   onUpdateQuantity: (productId: number, quantity: number) => void;
   onRemove: (productId: number) => void;
 }
 
-export function CartPanel({ items, onClose, onUpdateQuantity, onRemove }: CartPanelProps) {
+export function CartPanel({ items, onClose, onUpdateQuantity, onRemove, isOpen }: CartPanelProps) {
   return (
-    <section className={styles.panel} aria-label="Shopping cart">
+    <section
+      className={`${styles.panel} ${isOpen ? styles.open : styles.closed}`}
+      aria-label="Shopping cart"
+    >
       <div className={styles.header}>
         <h2 className={styles.title}>Shopping cart</h2>
         <button

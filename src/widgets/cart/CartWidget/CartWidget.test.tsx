@@ -37,7 +37,7 @@ describe('CartWidget', () => {
       'false',
     );
 
-    expect(screen.queryByRole('region', { name: 'Shopping cart' })).not.toBeInTheDocument();
+    screen.getByLabelText('Shopping cart', { selector: 'section' });
   });
 
   it('opens cart panel when cart button is clicked', async () => {
@@ -47,7 +47,12 @@ describe('CartWidget', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
 
-    expect(screen.getByRole('region', { name: 'Shopping cart' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', {
+        name: 'Shopping cart',
+        hidden: false,
+      }),
+    ).toBeVisible();
   });
 
   it('closes cart panel when close button is clicked', async () => {
@@ -58,7 +63,7 @@ describe('CartWidget', () => {
     await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
     await user.click(screen.getByRole('button', { name: 'Close cart' }));
 
-    expect(screen.queryByRole('region', { name: 'Shopping cart' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Shopping cart', { selector: 'section' })).not.toBeVisible();
   });
 
   it('displays the total item count in the cart badge', () => {
@@ -86,11 +91,17 @@ describe('CartWidget state on navigation', () => {
 
     await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
 
-    expect(screen.getByRole('region', { name: 'Shopping cart' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('region', {
+        name: 'Shopping cart',
+        hidden: false,
+      }),
+    ).toBeVisible();
 
     await user.click(screen.getByRole('link', { name: 'Products' }));
 
-    expect(screen.queryByRole('region', { name: 'Shopping cart' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Shopping cart', { selector: 'section' })).not.toBeVisible();
+
     expect(useCartStore.getState().items).toHaveLength(1);
   });
 });

@@ -27,6 +27,7 @@ describe('CartPanel', () => {
         onClose={vi.fn()}
         onUpdateQuantity={vi.fn()}
         onRemove={vi.fn()}
+        isOpen={true}
       />,
     );
 
@@ -36,7 +37,13 @@ describe('CartPanel', () => {
 
   it('renders empty cart message', () => {
     render(
-      <CartPanel items={[]} onClose={vi.fn()} onUpdateQuantity={vi.fn()} onRemove={vi.fn()} />,
+      <CartPanel
+        items={[]}
+        onClose={vi.fn()}
+        onUpdateQuantity={vi.fn()}
+        onRemove={vi.fn()}
+        isOpen={true}
+      />,
     );
 
     expect(screen.getByText('Your cart is empty')).toBeInTheDocument();
@@ -52,6 +59,7 @@ describe('CartPanel', () => {
         onClose={onClose}
         onUpdateQuantity={vi.fn()}
         onRemove={vi.fn()}
+        isOpen={true}
       />,
     );
 
