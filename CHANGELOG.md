@@ -174,3 +174,19 @@
 - **Decision & justification:** Use Netlify because the school-provided `404.html` setup was for the previous task; Netlify's SPA rewrite can serve the app entry point on direct route requests.
 - **Concepts explained:** Netlify's `_redirects` file is placed in the publish directory; Vite copies files from `public` into `dist` during build.
 - **TODO:** Deploy to Netlify and verify a direct product-route reload.
+
+## 2026-12-28 — Закрывать корзину при смене маршрута
+
+- **Did:** Добавлено закрытие открытой панели корзины при смене `pathname`.
+- **Options considered:** Оставлять панель открытой при навигации или закрывать её. Учитывали, перекрывает ли панель содержимое новой страницы и должен ли пользователь закрывать её вручную. Reading: `docs/TASK.md` — Feature 4; `docs/router.md`.
+- **Decision & justification:** Закрывать корзину при переходе на другую страницу, потому что пользователь переключил внимание на другую информацию, а открытая панель перекрывает контент и вынуждает закрывать её вручную.
+- **Concepts explained:** `useLocation()` предоставляет текущий маршрут; эффект с зависимостью от `pathname` реагирует на смену пути.
+- **TODO:** Убедиться, что тесты `CartWidget` выполняются в контексте роутера.
+
+## 2026-12-28 — Сбрасывать локальное состояние корзины при навигации
+
+- **Did:** Убрана установка state из эффекта: содержимое `CartWidget` перемонтируется при смене `pathname`. Добавлен тест, проверяющий закрытие панели при навигации и сохранение товаров в Zustand.
+- **Options considered:** Закрывать панель эффектом при смене маршрута или сбрасывать локальное состояние через перемонтирование дочернего компонента с ключом маршрута. Учитывали синхронность поведения с навигацией и разделение локального UI-состояния и состояния корзины. Reading: `docs/TASK.md` — Feature 4; `docs/router.md`.
+- **Decision & justification:** Использовать ключ маршрута, чтобы закрыть панель при переходе без вызова `setState` внутри `useEffect`.
+- **Concepts explained:** Изменение `key` приводит к перемонтированию компонента и сбросу его локального state; Zustand-store при этом не перемонтируется.
+- **TODO:** None. Файловый `beforeEach` сбрасывает Zustand-store перед тестами обоих блоков.

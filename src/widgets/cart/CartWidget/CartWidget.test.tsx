@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { useCartStore } from '../../../entities/cart/model/cart.store';
 import { CartWidget } from './CartWidget';
 import type { Product } from '../../../entities/product/model/product';
+import { Link, MemoryRouter } from 'react-router';
 
 const product: Product = {
   id: 1,
@@ -15,13 +16,21 @@ const product: Product = {
   rating: { rate: 4.5, count: 10 },
 };
 
-describe('CartWidget', () => {
-  beforeEach(() => {
-    useCartStore.getState().clearCart();
-  });
+function renderCartWidget() {
+  return render(
+    <MemoryRouter>
+      <CartWidget />
+    </MemoryRouter>,
+  );
+}
 
+beforeEach(() => {
+  useCartStore.getState().clearCart();
+});
+
+describe('CartWidget', () => {
   it('renders cart button in closed state', () => {
-    render(<CartWidget />);
+    renderCartWidget();
 
     expect(screen.getByRole('button', { name: 'Open shopping cart' })).toHaveAttribute(
       'aria-expanded',
@@ -34,7 +43,7 @@ describe('CartWidget', () => {
   it('opens cart panel when cart button is clicked', async () => {
     const user = userEvent.setup();
 
-    render(<CartWidget />);
+    renderCartWidget();
 
     await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
 
@@ -44,7 +53,7 @@ describe('CartWidget', () => {
   it('closes cart panel when close button is clicked', async () => {
     const user = userEvent.setup();
 
-    render(<CartWidget />);
+    renderCartWidget();
 
     await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
     await user.click(screen.getByRole('button', { name: 'Close cart' }));
@@ -56,8 +65,32 @@ describe('CartWidget', () => {
     useCartStore.getState().addItem(product);
     useCartStore.getState().addItem(product);
 
-    render(<CartWidget />);
+    renderCartWidget();
 
     expect(screen.getByText('2')).toBeInTheDocument();
+  });
+});
+
+describe('CartWidget state on navigation', () => {
+  it('closes cart panel on route change without clearing cart items', async () => {
+    const user = userEvent.setup();
+
+    useCartStore.getState().addItem(product);
+
+    render(
+      <MemoryRouter>
+        <CartWidget />
+        <Link to="/products">Products</Link>
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Open shopping cart' }));
+
+    expect(screen.getByRole('region', { name: 'Shopping cart' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'Products' }));
+
+    expect(screen.queryByRole('region', { name: 'Shopping cart' })).not.toBeInTheDocument();
+    expect(useCartStore.getState().items).toHaveLength(1);
   });
 });
