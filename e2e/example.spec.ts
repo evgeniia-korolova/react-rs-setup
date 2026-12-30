@@ -6,5 +6,5 @@ import { test, expect } from '@playwright/test';
 // (stub the GitHub API with page.route).
 test('app loads and shows the starting heading', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /github explorer/iu })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /github explorer/iu, level: 1 })).toBeVisible();
 });
