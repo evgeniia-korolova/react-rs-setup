@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router';
 import styles from './Header.module.css';
+import { ThemeToggle } from '../../features/theme-toggle/ThemeToggle';
 
 export default function Header() {
   const { pathname } = useLocation();
@@ -14,6 +15,9 @@ export default function Header() {
             GitHub Explorer
           </NavLink>
         )}
+        <div className={styles.actions}>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

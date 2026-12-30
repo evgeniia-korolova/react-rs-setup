@@ -1,6 +1,7 @@
 import { type ComponentProps } from 'react';
 import { RouterProvider } from 'react-router';
 import { router } from './router';
+import { ThemeProvider } from './providers/theme/ThemeProvider';
 
 /**
  * Placeholder starting point.
@@ -14,5 +15,9 @@ interface AppProps {
   router?: ComponentProps<typeof RouterProvider>['router'];
 }
 export function App({ router: providedRouter = router }: AppProps) {
-  return <RouterProvider router={providedRouter} />;
+  return (
+    <ThemeProvider>
+      <RouterProvider router={providedRouter} />
+    </ThemeProvider>
+  );
 }
