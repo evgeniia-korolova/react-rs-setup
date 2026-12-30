@@ -25,7 +25,8 @@
     "@tanstack/react-query": "^5.109.0",
     "@tanstack/react-query-devtools": "^5.109.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
