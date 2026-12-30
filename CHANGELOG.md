@@ -56,3 +56,12 @@
 - **Decision & justification:** При подключении API сделать валидаторы type predicates. Валидатор проверяет только нужные приложению поля. Fallback добавлены, чтобы компоненты не проверяли значения.
 - **Concepts explained:** Type predicate связывает runtime-проверку с сужением TypeScript-типа.
 - **TODO:** Когда начнём подключать API, напомнить о type predicates.
+
+## 2026-12-30 — Полная runtime-валидация RepositoryDTO
+
+- **Did:** Расширила `isRepository` проверкой всех полей `RepositoryDTO` и оформила `isRepositoryOwner` как type predicate для `RepositoryOwnerDTO`.
+- **Options considered:** Проверять все поля DTO либо только используемые маппером и вводить отдельные типы для валидированных DTO; критерии — соответствие полного API-ответа контракту и сложность типизации.
+- **Decision & justification:** Проверяем все поля DTO, даже не используемые маппером, чтобы гарантировать соответствие полного ответа API контракту и не пропустить изменения структуры; частичная проверка потребовала бы отдельных типов валидированных DTO и усложнила бы типизацию, поэтому выбрали полную runtime-валидацию. `boolean` недостаточно для полноценного type guard, поскольку сообщает только результат проверки, но не сужает тип `unknown` до `RepositoryOwnerDTO`; поэтому используем предикат `value is RepositoryOwnerDTO`.
+- **Concepts explained:** Type predicate возвращает результат runtime-проверки и сужает тип значения для TypeScript.
+- **TODO:** Подключить функцию поиска репозиториев через TanStack Query.
+- **Skills used:** /review
