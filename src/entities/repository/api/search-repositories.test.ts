@@ -53,7 +53,7 @@ describe('searchRepositories', () => {
     const result = await searchRepositories('react hooks', 2);
 
     expect(fetchSpy).toHaveBeenCalledWith(
-      'https://api.github.com/search/repositories?q=react+hooks&page=2',
+      'https://api.github.com/search/repositories?q=react+hooks&page=2&per_page=20',
     );
     expect(result).toEqual({
       totalCount: 1,

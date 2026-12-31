@@ -1,0 +1,2 @@
+export const REPOSITORIES_PER_PAGE = 20;
+export const MAX_SEARCH_RESULTS = 1000;

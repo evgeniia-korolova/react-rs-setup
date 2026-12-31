@@ -1,12 +1,15 @@
-import { useState } from 'react';
 import { SearchBar } from './ui/search-bar/SearchBar';
 import { useDebounce } from '../../shared/lib/use-debounce';
 import { useRepositorySearch } from '../../entities/repository/api/use-repository-search';
 import styles from './HomePage.module.css';
 import { RepositorySearchResults } from './ui/repository-search-results/RepositorySearchResults';
 
+import { useRepositorySearchParams } from './hooks/use-repository-search-params/use-repository-search-params';
+import { Pagination } from '../../features/repository-pagination/Pagination';
+import { getTotalPages } from '../../entities/repository/lib/get-total-pages';
+
 export default function HomePage() {
-  const [searchTerm, setSearchTerm] = useState('');
+  const { searchTerm, page, setSearchTerm, setPage } = useRepositorySearchParams();
   const debouncedSearchTerm = useDebounce(searchTerm);
 
   const {
@@ -14,7 +17,9 @@ export default function HomePage() {
     isLoading,
     isError,
     error,
-  } = useRepositorySearch(debouncedSearchTerm, 1);
+  } = useRepositorySearch(debouncedSearchTerm, page);
+
+  const isDebouncing = searchTerm !== debouncedSearchTerm;
 
   return (
     <section className={styles.page}>
@@ -24,10 +29,17 @@ export default function HomePage() {
         <RepositorySearchResults
           searchTerm={searchTerm}
           repositories={repositories}
-          isLoading={isLoading}
+          isLoading={isLoading || isDebouncing}
           isError={isError}
           error={error}
         />
+        {repositories && !isDebouncing && (
+          <Pagination
+            currentPage={page}
+            totalPages={getTotalPages(repositories.totalCount)}
+            onPageChange={setPage}
+          />
+        )}
       </div>
     </section>
   );
