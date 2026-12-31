@@ -1,4 +1,5 @@
 import type { RepositoriesResponse } from '../../../../entities/repository/model/repositories-response';
+import { RepositoryList } from '../../../../entities/repository/ui/repository-list/RepositoryList';
 import styles from './RepositorySearchResults.module.css';
 
 interface RepositorySearchResultsProps {
@@ -38,7 +39,16 @@ export function RepositorySearchResults({
   }
 
   if (repositories) {
-    return <p>Found repositories: {repositories.totalCount}</p>;
+    if (repositories.totalCount === 0) {
+      return <p>No repositories found.</p>;
+    }
+
+    return (
+      <>
+        <p>Found repositories: {repositories.totalCount}</p>
+        <RepositoryList repositories={repositories.items} />
+      </>
+    );
   }
 
   return null;

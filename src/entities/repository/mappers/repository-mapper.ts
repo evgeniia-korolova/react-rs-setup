@@ -19,7 +19,7 @@ export function mapRepository(dto: RepositoryDTO): Repository {
     description: dto.description ?? 'No description provided',
     htmlUrl: dto.html_url,
     owner: mapRepositoryOwner(dto.owner),
-    language: dto.language ?? 'Unknown',
+    language: dto.language ?? 'Not specified',
     stargazersCount: dto.stargazers_count,
     forksCount: dto.forks_count,
     openIssuesCount: dto.open_issues_count,

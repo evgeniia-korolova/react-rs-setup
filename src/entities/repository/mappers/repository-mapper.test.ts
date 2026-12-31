@@ -68,7 +68,7 @@ describe('mapRepository', () => {
 
     expect(mapRepository(repositoryWithoutOptionalFields)).toMatchObject({
       description: 'No description provided',
-      language: 'Unknown',
+      language: 'Not specified',
     });
   });
 });

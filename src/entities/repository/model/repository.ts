@@ -10,10 +10,10 @@ export interface Repository {
   id: number;
   name: string;
   fullName: string;
-  description: string | null;
+  description: string;
   htmlUrl: string;
   owner: RepositoryOwner;
-  language: string | null;
+  language: string;
   stargazersCount: number;
   forksCount: number;
   openIssuesCount: number;
