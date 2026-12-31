@@ -45,6 +45,8 @@
   font-weight: 600;
 }
 
-.detailsLink:hover {
-  background-color: var(--color-accent-hover);
+@media (hover: hover) {
+  .detailsLink:hover {
+    background-color: var(--color-accent-hover);
+  }
 }
