@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getRepository } from './get-repository';
 import { useRepository } from './use-repository';
 import type { Repository } from '../model/repository';
+import { env } from '../../../shared/config/env';
 
 vi.mock('./get-repository', () => ({
   getRepository: vi.fn(),
@@ -39,7 +40,8 @@ function createWrapper() {
     defaultOptions: {
       queries: {
         retry: false,
-        staleTime: Infinity,
+        staleTime: env.queryCacheTTL,
+        gcTime: env.queryGcTime,
       },
     },
   });
@@ -105,23 +107,48 @@ describe('Query changes', () => {
 });
 
 describe('Cache reuse', () => {
-  it('reuses cached data when the same repository is requested again', async () => {
-    vi.mocked(getRepository).mockResolvedValue(mockRepository);
+  it('reuses cached data when returning to a previously loaded repository', async () => {
+    const mockNextRepository = {
+      ...mockRepository,
+      id: 3,
+      name: 'next.js',
+      fullName: 'vercel/next.js',
+      htmlUrl: 'https://github.com/vercel/next.js',
+      owner: {
+        ...mockRepository.owner,
+        id: 4,
+        login: 'vercel',
+        htmlUrl: 'https://github.com/vercel',
+      },
+    } satisfies Repository;
 
-    const wrapper = createWrapper();
+    vi.mocked(getRepository)
+      .mockResolvedValueOnce(mockRepository)
+      .mockResolvedValueOnce(mockNextRepository);
 
-    const firstRender = renderHook(() => useRepository('facebook', 'react'), { wrapper });
-
-    await waitFor(() => {
-      expect(firstRender.result.current.isSuccess).toBe(true);
+    const { result, rerender } = renderHook(({ owner, repo }) => useRepository(owner, repo), {
+      initialProps: { owner: 'facebook', repo: 'react' },
+      wrapper: createWrapper(),
     });
 
-    firstRender.unmount();
+    await waitFor(() => {
+      expect(result.current.data).toEqual(mockRepository);
+    });
 
-    const secondRender = renderHook(() => useRepository('facebook', 'react'), { wrapper });
+    rerender({ owner: 'vercel', repo: 'next.js' });
 
-    expect(secondRender.result.current.data).toEqual(mockRepository);
-    expect(getRepository).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(getRepository).toHaveBeenCalledTimes(2);
+      expect(result.current.data).toEqual(mockNextRepository);
+    });
+
+    rerender({ owner: 'facebook', repo: 'react' });
+
+    await waitFor(() => {
+      expect(result.current.data).toEqual(mockRepository);
+    });
+
+    expect(getRepository).toHaveBeenCalledTimes(2);
   });
 });
 

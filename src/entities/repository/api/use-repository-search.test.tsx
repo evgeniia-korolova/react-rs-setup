@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { searchRepositories } from './search-repositories';
 import { useRepositorySearch } from './use-repository-search';
+import { env } from '../../../shared/config/env';
 
 vi.mock('./search-repositories', () => ({
   searchRepositories: vi.fn(),
@@ -14,6 +15,8 @@ function createWrapper() {
     defaultOptions: {
       queries: {
         retry: false,
+        staleTime: env.queryCacheTTL,
+        gcTime: env.queryGcTime,
       },
     },
   });
@@ -132,5 +135,48 @@ describe('Refreshing repositories', () => {
     });
 
     expect(searchRepositories).toHaveBeenLastCalledWith('react', 1);
+  });
+});
+
+describe('Cache reuse', () => {
+  it('reuses cached repositories when returning to a previously loaded query and page', async () => {
+    const firstPageResponse = {
+      totalCount: 2,
+      incompleteResults: false,
+      items: [],
+    };
+    const secondPageResponse = {
+      totalCount: 2,
+      incompleteResults: false,
+      items: [],
+    };
+
+    vi.mocked(searchRepositories)
+      .mockResolvedValueOnce(firstPageResponse)
+      .mockResolvedValueOnce(secondPageResponse);
+
+    const { result, rerender } = renderHook(({ query, page }) => useRepositorySearch(query, page), {
+      initialProps: { query: 'react', page: 1 },
+      wrapper: createWrapper(),
+    });
+
+    await waitFor(() => {
+      expect(result.current.data).toEqual(firstPageResponse);
+    });
+
+    rerender({ query: 'react', page: 2 });
+
+    await waitFor(() => {
+      expect(searchRepositories).toHaveBeenCalledTimes(2);
+      expect(result.current.data).toEqual(secondPageResponse);
+    });
+
+    rerender({ query: 'react', page: 1 });
+
+    await waitFor(() => {
+      expect(result.current.data).toEqual(firstPageResponse);
+    });
+
+    expect(searchRepositories).toHaveBeenCalledTimes(2);
   });
 });

@@ -5,6 +5,7 @@ export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: env.queryCacheTTL,
+      gcTime: env.queryGcTime,
     },
   },
 });
