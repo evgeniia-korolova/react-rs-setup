@@ -1,0 +1,52 @@
+.loader {
+  display: grid;
+  width: 50px;
+  aspect-ratio: 1.154;
+  color: var(--color-accent);
+  background:
+    linear-gradient(to bottom left, #0000 calc(50% - 1px), currentColor 0 calc(50% + 1px), #0000 0)
+      right / 50% 100%,
+    linear-gradient(to bottom right, #0000 calc(50% - 1px), currentColor 0 calc(50% + 1px), #0000 0)
+      left / 50% 100%,
+    linear-gradient(currentColor 0 0) bottom / 100% 2px;
+  background-repeat: no-repeat;
+  transform-origin: 50% 66%;
+  animation: loader-spin 4s infinite linear;
+}
+
+.large {
+  width: 200px;
+}
+
+.small {
+  width: 50px;
+}
+
+.loader::before,
+.loader::after {
+  content: '';
+  grid-area: 1 / 1;
+  background: inherit;
+  transform-origin: inherit;
+  animation: inherit;
+}
+
+.loader::after {
+  animation-duration: 2s;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@keyframes loader-spin {
+  100% {
+    transform: rotate(1turn);
+  }
+}

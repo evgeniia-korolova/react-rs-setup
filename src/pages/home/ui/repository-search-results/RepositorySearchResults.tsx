@@ -1,5 +1,6 @@
 import type { RepositoriesResponse } from '../../../../entities/repository/model/repositories-response';
 import { RepositoryList } from '../../../../entities/repository/ui/repository-list/RepositoryList';
+import { Loader } from '../../../../shared/ui/loader/Loader';
 import styles from './RepositorySearchResults.module.css';
 
 interface RepositorySearchResultsProps {
@@ -27,7 +28,11 @@ export function RepositorySearchResults({
   }
 
   if (isLoading) {
-    return <div className={styles.container}>Loading repositories...</div>;
+    return (
+      <div className={styles.container}>
+        <Loader size="large" />
+      </div>
+    );
   }
 
   if (isError) {

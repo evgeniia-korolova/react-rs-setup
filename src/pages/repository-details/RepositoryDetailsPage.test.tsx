@@ -62,12 +62,12 @@ beforeEach(() => {
 });
 
 describe('RepositoryDetailsPage loading state', () => {
-  it('displays a loading message', () => {
+  it('displays a loader while fetching repository details', () => {
     mockRepositoryQuery({ data: undefined, isLoading: true });
 
     renderPage();
 
-    expect(screen.getByText('Loading repository...')).toBeInTheDocument();
+    expect(screen.getByLabelText('Loading')).toBeInTheDocument();
   });
 });
 

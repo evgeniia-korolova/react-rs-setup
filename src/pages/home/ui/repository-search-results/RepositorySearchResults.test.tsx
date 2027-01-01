@@ -43,7 +43,7 @@ describe('RepositorySearchResults - search states', () => {
   it('renders the loading message', () => {
     renderResults({ searchTerm: 'react', isLoading: true });
 
-    expect(screen.getByText('Loading repositories...')).toBeInTheDocument();
+    expect(screen.getByLabelText('Loading')).toBeInTheDocument();
   });
 
   it('renders the error message', () => {
