@@ -1,6 +1,7 @@
 import type { RepositoriesResponse } from '../../../../entities/repository/model/repositories-response';
 import { RepositoryList } from '../../../../entities/repository/ui/repository-list/RepositoryList';
 import { Loader } from '../../../../shared/ui/loader/Loader';
+import { RequestError } from '../../../../shared/ui/request-error/RequestError';
 import styles from './RepositorySearchResults.module.css';
 
 interface RepositorySearchResultsProps {
@@ -9,6 +10,7 @@ interface RepositorySearchResultsProps {
   isLoading: boolean;
   isError: boolean;
   error: unknown;
+  isPaused: boolean;
 }
 
 export function RepositorySearchResults({
@@ -17,6 +19,7 @@ export function RepositorySearchResults({
   isLoading,
   isError,
   error,
+  isPaused,
 }: RepositorySearchResultsProps) {
   if (searchTerm.trim().length === 0) {
     return (
@@ -27,6 +30,10 @@ export function RepositorySearchResults({
     );
   }
 
+  if (isPaused || isError) {
+    return <RequestError error={error} isPaused={isPaused} />;
+  }
+
   if (isLoading) {
     return (
       <div className={styles.container}>
@@ -35,17 +42,9 @@ export function RepositorySearchResults({
     );
   }
 
-  if (isError) {
-    return (
-      <p role="alert" className={styles.container}>
-        {error instanceof Error ? error.message : 'Something went wrong'}
-      </p>
-    );
-  }
-
   if (repositories) {
     if (repositories.totalCount === 0) {
-      return <p>No repositories found.</p>;
+      return <p className={styles.message}>No repositories found.</p>;
     }
 
     return (

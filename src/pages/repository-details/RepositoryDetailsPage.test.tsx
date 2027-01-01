@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Repository } from '../../entities/repository/model/repository';
@@ -72,7 +72,7 @@ describe('RepositoryDetailsPage loading state', () => {
 });
 
 describe('RepositoryDetailsPage error state', () => {
-  it('displays an error message and retries the request', () => {
+  it('displays an error message', () => {
     mockRepositoryQuery({
       data: undefined,
       isError: true,
@@ -82,10 +82,6 @@ describe('RepositoryDetailsPage error state', () => {
     renderPage();
 
     expect(screen.getByText('Failed to load repository')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-
-    expect(refetch).toHaveBeenCalledOnce();
   });
 });
 
@@ -96,5 +92,40 @@ describe('RepositoryDetailsPage success state', () => {
     expect(useRepository).toHaveBeenCalledWith('facebook', 'react');
     expect(screen.getByRole('heading', { name: 'facebook/react' })).toBeInTheDocument();
     expect(screen.getByText('A JavaScript library')).toBeInTheDocument();
+  });
+});
+
+describe('RepositoryDetailsPage empty state', () => {
+  it('renders nothing when repository data is unavailable', () => {
+    mockRepositoryQuery({ data: undefined });
+
+    const { container } = renderPage();
+
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('uses empty strings when route params are missing', () => {
+    render(
+      <MemoryRouter initialEntries={['/repositories']}>
+        <Routes>
+          <Route path="/repositories" element={<RepositoryDetailsPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(useRepository).toHaveBeenCalledWith('', '');
+  });
+});
+
+describe('RepositoryDetailsPage request status states', () => {
+  it('displays a connection message when the request is paused', () => {
+    mockRepositoryQuery({
+      data: undefined,
+      isPaused: true,
+    });
+
+    renderPage();
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Please check your internet connection.');
   });
 });

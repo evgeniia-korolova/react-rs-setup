@@ -17,6 +17,7 @@ export default function HomePage() {
     isLoading,
     isError,
     error,
+    isPaused,
   } = useRepositorySearch(debouncedSearchTerm, page);
 
   const isDebouncing = searchTerm !== debouncedSearchTerm;
@@ -32,6 +33,7 @@ export default function HomePage() {
           isLoading={isLoading || isDebouncing}
           isError={isError}
           error={error}
+          isPaused={isPaused}
         />
         {repositories && !isDebouncing && (
           <Pagination

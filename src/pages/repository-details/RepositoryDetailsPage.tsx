@@ -3,24 +3,24 @@ import { useRepository } from '../../entities/repository/api/use-repository';
 import styles from './RepositoryDetailsPage.module.css';
 import { RepositoryDetailsCard } from '../../entities/repository/ui/repository-details-card/RepositoryDetailsCard';
 import { Loader } from '../../shared/ui/loader/Loader';
+import { RequestError } from '../../shared/ui/request-error/RequestError';
 
 export default function RepositoryDetailsPage() {
   const { owner, repo } = useParams();
-  const { data, isLoading, isError, error, refetch } = useRepository(owner ?? '', repo ?? '');
+  const { data, isLoading, isError, error, isPaused } = useRepository(owner ?? '', repo ?? '');
+
+  if (isPaused || isError) {
+    return (
+      <div className={styles.container}>
+        <RequestError error={error} isPaused={isPaused} />
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
       <div className={styles.container}>
         <Loader size="large" />
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className={styles.container}>
-        <p>{error.message}</p>
-        <button onClick={() => refetch()}>Try again</button>
       </div>
     );
   }
