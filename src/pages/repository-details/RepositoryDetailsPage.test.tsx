@@ -33,7 +33,7 @@ const mockRepository = {
   visibility: 'public',
 } satisfies Repository;
 
-const refetch = vi.fn();
+const refresh = vi.fn();
 
 function mockRepositoryQuery(overrides: Partial<ReturnType<typeof useRepository>> = {}) {
   vi.mocked(useRepository).mockReturnValue({
@@ -41,7 +41,7 @@ function mockRepositoryQuery(overrides: Partial<ReturnType<typeof useRepository>
     isLoading: false,
     isError: false,
     error: null,
-    refetch,
+    refresh,
     ...overrides,
   } as ReturnType<typeof useRepository>);
 }
@@ -82,6 +82,7 @@ describe('RepositoryDetailsPage error state', () => {
     renderPage();
 
     expect(screen.getByText('Failed to load repository')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 });
 
@@ -92,6 +93,7 @@ describe('RepositoryDetailsPage success state', () => {
     expect(useRepository).toHaveBeenCalledWith('facebook', 'react');
     expect(screen.getByRole('heading', { name: 'facebook/react' })).toBeInTheDocument();
     expect(screen.getByText('A JavaScript library')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Refresh' })).toBeInTheDocument();
   });
 });
 
@@ -127,5 +129,18 @@ describe('RepositoryDetailsPage request status states', () => {
     renderPage();
 
     expect(screen.getByRole('alert')).toHaveTextContent('Please check your internet connection.');
+  });
+});
+
+describe('RepositoryDetailsPage refresh', () => {
+  it('disables the refresh button while fetching repository details', () => {
+    mockRepositoryQuery({ isFetching: true });
+
+    renderPage();
+
+    const refreshButton = screen.getByRole('button', { name: 'Refresh' });
+
+    expect(refreshButton).toBeDisabled();
+    expect(refreshButton).toHaveAttribute('aria-busy', 'true');
   });
 });

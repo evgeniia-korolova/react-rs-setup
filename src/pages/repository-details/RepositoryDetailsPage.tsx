@@ -4,34 +4,36 @@ import styles from './RepositoryDetailsPage.module.css';
 import { RepositoryDetailsCard } from '../../entities/repository/ui/repository-details-card/RepositoryDetailsCard';
 import { Loader } from '../../shared/ui/loader/Loader';
 import { RequestError } from '../../shared/ui/request-error/RequestError';
+import { RefreshButton } from '../../shared/ui/refresh-button/RefreshButton';
 
 export default function RepositoryDetailsPage() {
   const { owner, repo } = useParams();
-  const { data, isLoading, isError, error, isPaused } = useRepository(owner ?? '', repo ?? '');
+  const { data, isLoading, isError, error, isPaused, isFetching, refresh } = useRepository(
+    owner ?? '',
+    repo ?? '',
+  );
 
-  if (isPaused || isError) {
-    return (
-      <div className={styles.container}>
-        <RequestError error={error} isPaused={isPaused} />
-      </div>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <div className={styles.container}>
-        <Loader size="large" />
-      </div>
-    );
-  }
-
-  if (!data) {
+  if (!data && !isError && !isPaused && !isLoading) {
     return null;
   }
 
   return (
     <div className={styles.container}>
-      <RepositoryDetailsCard repository={data} />
+      {(data || isError) && (
+        <RefreshButton
+          onRefresh={refresh}
+          isRefreshing={isFetching}
+          label={isError ? 'Try again' : 'Refresh'}
+        />
+      )}
+
+      {isPaused || isError ? (
+        <RequestError error={error} isPaused={isPaused} />
+      ) : isLoading ? (
+        <Loader size="large" />
+      ) : null}
+
+      {data && <RepositoryDetailsCard repository={data} />}
     </div>
   );
 }

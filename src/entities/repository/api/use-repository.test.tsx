@@ -124,3 +124,25 @@ describe('Cache reuse', () => {
     expect(getRepository).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Refreshing repository', () => {
+  it('fetches repository details again when the query is refreshed', async () => {
+    vi.mocked(getRepository).mockResolvedValue(mockRepository);
+
+    const { result } = renderHook(() => useRepository('facebook', 'react'), {
+      wrapper: createWrapper(),
+    });
+
+    await waitFor(() => {
+      expect(getRepository).toHaveBeenCalledTimes(1);
+    });
+
+    await result.current.refresh();
+
+    await waitFor(() => {
+      expect(getRepository).toHaveBeenCalledTimes(2);
+    });
+
+    expect(getRepository).toHaveBeenLastCalledWith('facebook', 'react');
+  });
+});

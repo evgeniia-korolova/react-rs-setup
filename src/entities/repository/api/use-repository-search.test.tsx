@@ -108,3 +108,29 @@ describe('Query changes', () => {
     });
   });
 });
+
+describe('Refreshing repositories', () => {
+  it('fetches repositories again when the query is refreshed', async () => {
+    vi.mocked(searchRepositories).mockResolvedValue({
+      totalCount: 0,
+      incompleteResults: false,
+      items: [],
+    });
+
+    const { result } = renderHook(() => useRepositorySearch('react', 1), {
+      wrapper: createWrapper(),
+    });
+
+    await waitFor(() => {
+      expect(searchRepositories).toHaveBeenCalledTimes(1);
+    });
+
+    await result.current.refresh();
+
+    await waitFor(() => {
+      expect(searchRepositories).toHaveBeenCalledTimes(2);
+    });
+
+    expect(searchRepositories).toHaveBeenLastCalledWith('react', 1);
+  });
+});

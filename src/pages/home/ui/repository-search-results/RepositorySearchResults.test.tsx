@@ -15,6 +15,7 @@ function renderResults(
     isLoading?: boolean;
     isError?: boolean;
     error?: unknown;
+    isPaused?: boolean;
   } = {},
 ) {
   return render(
@@ -25,6 +26,7 @@ function renderResults(
         isLoading={props.isLoading ?? false}
         isError={props.isError ?? false}
         error={props.error}
+        isPaused={props.isPaused ?? false}
       />
     </MemoryRouter>,
   );
