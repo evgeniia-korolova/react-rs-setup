@@ -45,3 +45,9 @@
   width: 20px;
   height: 20px;
 }
+
+@media (hover: hover) {
+  .logoLink:hover {
+    color: var(--color-accent-hover);
+  }
+}

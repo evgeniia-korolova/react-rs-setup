@@ -11,7 +11,7 @@ export default function Header() {
         {isHomePage ? (
           <span className={styles.logo}>GitHub Explorer</span>
         ) : (
-          <NavLink to="/" className={styles.logo}>
+          <NavLink to="/" className={`${styles.logo} ${styles.logoLink}`}>
             GitHub Explorer
           </NavLink>
         )}
