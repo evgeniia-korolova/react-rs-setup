@@ -4,11 +4,13 @@ import RootLayout from './layouts/root-layout/RootLayout';
 import HomePage from './pages/home/HomePage';
 import RepositoryDetailsPage from './pages/repository-details/RepositoryDetailsPage';
 import { NotFoundPage } from './pages/not-found/NotFoundPage';
+import RouteErrorPage from './pages/RouteErrorPage/RouteErrorPage';
 
 const routes = [
   {
     path: '/',
     Component: RootLayout,
+    ErrorBoundary: RouteErrorPage,
     children: [
       {
         index: true,
